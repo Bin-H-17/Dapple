@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>疏影 · 页边九景</title>
+<style>
+:root {color-scheme:light;--paper:#f8f8f3;--ink:#213b33;--muted:#59675e;--soft:#69766e;--rule:#d7dfd6;--pine:#32644e;--sign:#92463a;--display:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
+* {box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DengXian","Microsoft YaHei UI","PingFang SC",sans-serif;line-height:1.7}
+header,main,footer{width:min(92%,1520px);margin:auto}
+header,.logo,.caption,.shelf,.toolbar,.source,.sequence,.bar{display:flex;align-items:center}
+header{justify-content:space-between;padding-top:28px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.logo{gap:14px}.logo b{font:normal 30px/1 var(--display);letter-spacing:.14em}
+.shelf,.caption{font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.logo small{font:13px Georgia,serif;letter-spacing:.2em;color:#657361}
+.leaf{width:34px;height:40px;color:var(--pine)}
+.shelf{gap:13px}.shelf i{height:1px;width:28px;background:#a7b8ac}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pine);outline-offset:5px}
+button:hover,a:hover{color:#88602d}
+nav{display:flex;justify-content:space-between;padding:26px 0 30px;gap:6px}
+nav button{display:flex;align-items:baseline;justify-content:center;gap:.7vw;flex:1;border-bottom:2px solid transparent;padding:6px 0 9px;white-space:nowrap;font-size:clamp(14px,1.15vw,18px);letter-spacing:.08em;color:var(--muted)}
+nav button span{font:italic 14px Georgia,serif;color:var(--soft)}
+nav button[aria-pressed=true]{color:var(--ink);font-weight:bold;border-color:var(--pine)}
+nav button[aria-pressed=true] span{color:var(--sign)}
+.folio{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(270px,1fr);gap:clamp(25px,4vw,80px);align-items:center}
+figure{margin:0;min-width:0}
+.frame{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f3ebd6}
+video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.frame img[hidden]{display:none}
+.toolbar{gap:18px;padding-top:17px;font-size:14px}
+#play,#sequence{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#play svg{width:18px;height:18px}
+input{min-width:40px;flex:1;padding:0;margin:0;accent-color:var(--pine);height:17px;cursor:pointer}
+.clock{font:13px Georgia,serif;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#sequence{font-size:13px;color:var(--muted)}
+#sequence[aria-pressed=true]{color:var(--sign)}
+aside{align-self:center;padding-bottom:25px}
+.caption{gap:1em;color:var(--pine)}.caption:before{content:"";width:23px;height:1px;background:#728d7b}
+h1{font:normal clamp(34px,3.3vw,58px)/1.2 var(--display);margin:14px 0 20px;letter-spacing:.1em}
+p{font-size:clamp(15px,1.09vw,18px);line-height:1.97;margin:0 0 .92em;letter-spacing:.025em;text-wrap:pretty}
+#motion{color:var(--muted)}
+#origin{padding-top:16px;border-top:1px solid var(--rule);margin-top:22px}
+#origin p{font-size:14px;letter-spacing:.02em;line-height:1.6;margin:0 0 5px}
+a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:4px}
+#object{display:inline-flex;gap:5px;align-items:baseline;font-size:13px}
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:21px 0 28px;color:var(--muted)}
+details {max-width:1060px}
+summary{display:list-item;cursor:pointer;color:var(--ink);font-size:15px;letter-spacing:.05em}
+details[open] summary{margin-bottom:18px}
+details p{font-size:14px;line-height:1.9}
+.bar{justify-content:space-between;align-items:baseline;gap:20px}
+.privacy{font-size:12px;white-space:nowrap}
+#status{font-size:14px;color:var(--sign)}
+@media(max-width:1050px){
+.folio{grid-template-columns:minmax(0,1.88fr) minmax(250px,1fr);gap:24px}
+nav button{gap:5px}nav button span{font-size:12px}.bar{flex-wrap:wrap;gap:6px}
+h1{margin:10px 0 14px}#origin{margin-top:15px;padding-top:11px}p{font-size:15px;line-height:1.76}
+}
+@media(max-width:850px){
+.folio{display:block}aside{padding:30px 5px 0}footer{margin-top:24px}
+header{padding-top:18px;padding-bottom:14px}.logo b{font-size:25px}.leaf{height:33px;width:27px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 5px;padding:12px 0 17px}
+nav button{font-size:14px;padding:5px 0 4px;gap:5px}
+.shelf i{display:none}.shelf{font-size:11px}.toolbar{padding-top:10px;gap:12px}
+}
+@media(max-width:530px){
+header,main,footer{width:94%}.logo{gap:6px}.logo small{font-size:10px;letter-spacing:.12em}
+nav{grid-template-columns:repeat(3,1fr);gap:2px 15px}
+nav button{font-size:14px;gap:11px}
+.shelf{letter-spacing:.08em}.toolbar{font-size:13px;gap:9px}.toolbar button{gap:3px}
+.clock{font-size:11px}.privacy{white-space:normal}h1{font-size:33px}#motion{margin-top:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg class="leaf" viewBox="0 0 36 40" fill="none" aria-hidden="true"><path d="M35 2C19 3 11 11 10 22 25 24 30 14 35 2Z" fill="currentColor"/><path d="M1 12Q18 16 11 29Q0 26 1 12Z" fill="#8a9f72"/><path d="M5 38Q8 28 19 16" stroke="currentColor" stroke-width="1.6"/><path d="M15 22L26 11" stroke="#e9ecdc" stroke-width="1.2"/></svg><b>疏影</b><small>DAPPLE</small></div>
+  <div class="shelf">页边九景<i></i>画册</div>
+</header>
+<main>
+  <nav aria-label="选一幅画" id="tabs"></nav>
+  <div class="folio">
+    <figure>
+      <button class="frame" id="frame" aria-label="播放当前画面"><video id="film" playsinline muted preload="metadata" disablepictureinpicture src="data:video/mp4;base64,@@MOVIE@@"></video><img id="still" alt=""></button>
+      <div class="toolbar">
+        <button id="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="symbol" d="M3 1 L14 8 3 15Z"/></svg><span id="playText">播放</span></button>
+        <input aria-label="进度" type="range" id="seek" min="0" max="12" step=".05" value="0">
+        <span class="clock" id="clock">0:00 / 0:12</span><button id="sequence" aria-pressed="false">连看九景</button>
+      </div>
+      <div id="status" role="status"></div>
+    </figure>
+    <aside aria-live="polite">
+      <div class="caption" id="count"></div><h1 id="title"></h1>
+      <p id="idea"></p><p id="motion"></p>
+      <div id="origin"><p id="work"></p><a id="object" rel="noreferrer noopener" target="_blank"></a></div>
+    </aside>
+  </div>
+</main>
+<footer>
+ <div class="bar">
+ <details>
+   <summary>题名、构图与出处</summary>
+   <p>中文题名取自<a href="https://dfzb.suzhou.gov.cn/dfzb/fzxh/201704/298ecfc1035f44b4b24ed541427af4d5.shtml" target="_blank" rel="noreferrer noopener">林逋《山园小梅》</a>。英文 Dapple 取意于<a href="https://www.poetryfoundation.org/poems/44399/pied-beauty" target="_blank" rel="noreferrer noopener">霍普金斯《Pied Beauty》</a>里的 dappled things。朝颜和松间雾在上，睡莲和空山在下。取景参考了<a href="https://www.osgf.org/blog/2024/3/27/borrowedscenery" target="_blank" rel="noreferrer noopener">园林里的仰借、俯借和远借</a>。</p>
+   <p>从<a href="https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/desktop/src/react/components/LeavesOverlay.tsx" target="_blank" rel="noreferrer noopener"> liliMozi 的 Hanako 树影</a>借了上方入画、明处透出原页的想法。桌面版只在页边留白里绘制，正文和输入区留给你。九幅小景取意于不同的作品，枝叶与动作由本项目用代码重新绘制。</p>
+   <p>参考了 Weiser 和 Brown 关于<a href="https://calmtech.com/papers/designing-calm-technology" target="_blank" rel="noreferrer noopener">周边注意</a>的讨论、<a href="https://tian.nju.edu.cn/plantae/25031/list.htm" target="_blank" rel="noreferrer noopener">梧桐的叶形</a>、<a href="https://theme.npm.edu.tw/selection/Article.aspx?sNo=04000966" target="_blank" rel="noreferrer noopener">马远的斜枝与留白</a>与<a href="https://plato.stanford.edu/entries/japanese-aesthetics/" target="_blank" rel="noreferrer noopener">物哀</a>的美学。画名部分为中文意译，原作和归属以各馆记录为准。</p>
+   <p>画册截取每景 12 秒，桌面版中的动作会有更长的停顿。预览由 Windows 自带的 .NET Framework 与 GDI+ 生成，使用 FFmpeg 和 x264 编码，无音轨。画册不含馆藏图、其他项目的影片或聊天内容。</p>
+ </details>
+ <span class="privacy">本地画册　仅点击出处时访问外部网站</span>
+ </div>
+</footer>
+<noscript>可直接打开同目录的 Dapple.mp4 观看九景。</noscript>

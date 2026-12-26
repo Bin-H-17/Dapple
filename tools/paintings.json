@@ -1,0 +1,101 @@
+[
+  {
+    "code": "leaves",
+    "title": "桐阴",
+    "artist": "唐寅",
+    "origin": "明 · 唐寅《桐阴清梦图》",
+    "link": "https://www.dpm.org.cn/collection/paint/229559.html",
+    "museum": "故宫博物院",
+    "verse": "一片荫，刚好够一个人歇一会儿。",
+    "words": "唐寅画梧桐，树下有人合眼小憩。这里省去人物和交椅，把树荫下的空处留给读字的人。",
+    "move": "枝梢先弯，宽叶绕叶柄翻面。灰影深处透出一点绿，风小下来时，叶尖还会晃一晃。"
+  },
+  {
+    "code": "mountains",
+    "title": "空山",
+    "artist": "夏圭",
+    "origin": "南宋 · 夏圭《山市晴岚》",
+    "link": "https://www.metmuseum.org/art/collection/search/36005",
+    "museum": "大都会艺术博物馆",
+    "verse": "两岸之间，空着的是水。",
+    "words": "取夏圭的山、树和晴岚，借马远的斜枝与留白。近岸和远岸共用一条水线，中间的水面由你眼前这页纸铺开。",
+    "move": "山脊一直留在原处。雾缓缓过去，偶尔有两只飞鸟离开近岸，在远岸再露一面。"
+  },
+  {
+    "code": "blossom",
+    "title": "花信",
+    "artist": "清原雪信",
+    "origin": "江户 · 清原雪信《太平鸟、樱花与竹》",
+    "link": "https://www.metmuseum.org/art/collection/search/77204",
+    "museum": "大都会艺术博物馆",
+    "verse": "枝头空出了一小块春天。",
+    "words": "画家让盛放的晚春樱花依着老枝。这里取老枝与新花相依的样子，又从日本美学中的物哀借来对短暂的感受。",
+    "move": "每隔一段时间，风只带走一瓣。它离开后，下一瓣会等很久。"
+  },
+  {
+    "code": "lotus",
+    "title": "荷听雨",
+    "artist": "边寿民",
+    "origin": "清 · 边寿民《荷叶水芦》",
+    "link": "https://www.metmuseum.org/art/collection/search/49236",
+    "museum": "大都会艺术博物馆",
+    "verse": "一滴水，松了手。",
+    "words": "借清代写意花鸟中的荷叶与芦草，先铺一块湿墨，再让几条细线托住叶面。水塘的边界交给一圈涟漪。",
+    "move": "水珠沿叶面聚拢，落水后，三道细纹由近到远散开。其余时间，纸面上只有一叶轻摇。"
+  },
+  {
+    "code": "sun",
+    "title": "隙光",
+    "artist": "哈默修伊",
+    "origin": "丹麦 · 哈默修伊《阳光中的微尘》",
+    "link": "https://hammershoi.smk.dk/artwork/sunbeams-or-sunshine-dust-motes-dancing-in-the-sunbeams/",
+    "museum": "丹麦国家美术馆数字档案",
+    "verse": "一缕斜光，留住了几粒灰尘。",
+    "words": "取画家笔下安静的空房间。只留倾斜的光束和浮尘，让窗子留在画面以外。",
+    "move": "斜光的角度和暖色随本地时刻改变。偶尔有一粒浮尘进到亮处，慢慢向上。"
+  },
+  {
+    "code": "fireflies",
+    "title": "流萤",
+    "artist": "铃木松年",
+    "origin": "明治 · 铃木松年《宇治川月下萤》",
+    "link": "https://www.metmuseum.org/art/collection/search/57166",
+    "museum": "大都会艺术博物馆",
+    "verse": "有一小段路，它们恰好顺路。",
+    "words": "从画里的宇治川夏夜取一片暗草和几粒暖光。不画整条河，留一点距离，让眼睛自己找到它们。",
+    "move": "两点光偶尔靠拢，在草边同飞数秒，又沿着各自的弧线离开。深色底上更明显。"
+  },
+  {
+    "code": "morning",
+    "title": "朝颜",
+    "artist": "铃木其一",
+    "origin": "江户 · 铃木其一《朝颜图屏风》",
+    "link": "https://www.metmuseum.org/art/collection/search/48982",
+    "museum": "大都会艺术博物馆",
+    "verse": "花架藏在空白里。",
+    "words": "琳派画家铃木其一把牵牛花分在两扇屏风上。右边攀升，左边垂下，让人想到画里没画出的花架。",
+    "move": "风从同一个方向吹来。右边的藤脚扎稳，左边的藤梢从高处荡下来。风停了，两边的枝势还在呼应。"
+  },
+  {
+    "code": "grove",
+    "title": "松间雾",
+    "artist": "长谷川等伯",
+    "origin": "桃山 · 长谷川等伯《松林图屏风》",
+    "link": "https://emuseum.nich.go.jp/detail?content_base_id=100151&content_part_id=1&content_pict_id=3&langId=zh&webView=0",
+    "museum": "东京国立博物馆",
+    "verse": "林子没有动，雾换了个地方。",
+    "words": "从等伯的水墨屏风取松针的断笔和林间的湿气。远树只用淡墨，树脚藏在雾里，隐约还能看见几截枝干。",
+    "move": "根的位置固定。两层雾从近处和远处先后经过同一片林子。"
+  },
+  {
+    "code": "pond",
+    "title": "睡莲",
+    "artist": "莫奈",
+    "origin": "法国 · 克洛德·莫奈《睡莲》三联画",
+    "link": "https://www.moma.org/collection/works/80220",
+    "museum": "纽约现代艺术博物馆",
+    "verse": "花停在水面，云在水里走。",
+    "words": "莫奈把水面铺过三块画布。这里借倒映的天光、断续的色笔和无地平线的视角，把两边接成一池水。",
+    "move": "水面、倒影和浮叶各有速度。小朵睡莲几乎停在原地，附近的色光轻轻错开。"
+  }
+]
