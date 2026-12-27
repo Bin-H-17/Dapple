@@ -2,7 +2,10 @@ Required Notice: Copyright (c) 2026 H.Bin
 Required Notice: Dapple · 疏影 — https://github.com/Bin-H-17/dapple-for-codex
 Required Notice: Artistic and design credits — https://github.com/Bin-H-17/dapple-for-codex/blob/v0.4.0/desktop/ART.md
 
-The license for this release is PolyForm Noncommercial License 1.0.0.
+The line above preserves the first edition's credits. Current credits are
+in desktop/ART.md and at https://github.com/Bin-H-17/dapple-for-codex/blob/main/desktop/ART.md
+
+The license for this project is PolyForm Noncommercial License 1.0.0.
 https://polyformproject.org/licenses/noncommercial/1.0.0
 
 It covers this project's software and its accompanying original documentation

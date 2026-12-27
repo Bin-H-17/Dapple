@@ -20,6 +20,7 @@ namespace MarginScenes
         internal readonly int Slot;
         internal readonly bool Echo, Dark;
         internal readonly double Samples, Sway;
+        internal Sky Sun;
         internal readonly bool HasDetails;
         private readonly List<int[]> plates = new List<int[]>();
         private readonly int[] alpha = new int[256];
@@ -117,7 +118,7 @@ namespace MarginScenes
             return b;
         }
 
-        private static void Pass(int[] input, int[] output, int length, int lines, int step, int stride, int radius)
+        internal static void Pass(int[] input, int[] output, int length, int lines, int step, int stride, int radius)
         {
             int size = 2 * radius + 1;
             for (int line = 0; line < lines; line++) {
@@ -178,7 +179,7 @@ namespace MarginScenes
         }
 
         private void Lay(Frame g, int index, double dx, double dy, double angle, int pivotX, int pivotY,
-                         double foreshorten=1, double curl=0, bool erase=false)
+                         double foreshorten=1, double curl=0, bool erase=false, uint exposure=256)
         {
             const int unit=65536;
             double rad=angle*Math.PI/180, c=Math.Cos(rad), s=Math.Sin(rad);
@@ -189,9 +190,11 @@ namespace MarginScenes
             int stepX=(int)Math.Round(ux*unit*stride), stepY=(int)Math.Round(-s*unit*stride);
             int[] source=plates[index], dest=g.Pixels;
             for(int y=0, p=0; y<g.Height; ++y) {
-                double v=(y+.5)*Height/g.Height-pivotY-dy;
-                int sx=(int)Math.Round((ux*x0+uy*v+pivotX+Pad-.5)*unit);
-                int sy=(int)Math.Round((-s*x0+c*v+pivotY+Pad-.5)*unit);
+                // Inverse of the same top-anchored projection as the wide canopy.
+                double row=(y+.5)*Height/g.Height/Sun.Stretch;
+                double v=row-pivotY-dy, origin=x0-Sun.Shear*row;
+                int sx=(int)Math.Round((ux*origin+uy*v+pivotX+Pad-.5)*unit);
+                int sy=(int)Math.Round((-s*origin+c*v+pivotY+Pad-.5)*unit);
                 for(int x=0; x<g.Width; ++x,++p,sx+=stepX,sy+=stepY) {
                     int i=sx>>16, j=sy>>16;
                     if((uint)i>=W-1 || (uint)j>=H-1) continue;
@@ -200,6 +203,7 @@ namespace MarginScenes
                     if((p00|p01|p10|p11)==0) continue;
                     uint rx=(uint)(sx>>8)&255, ry=(uint)(sy>>8)&255;
                     int q=Breeze.Mix(Breeze.Mix(p00,p01,rx),Breeze.Mix(p10,p11,rx),ry);
+                    if(exposure<256) q=Breeze.Mix(0,q,exposure);
                     uint back=(uint)dest[p];
                     if(back==0) {if(!erase) dest[p]=q;continue;}
                     if(q==0) continue;

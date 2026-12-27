@@ -1,70 +1,82 @@
 ![疏影 · Dapple](docs/cover.png)
 
-[English](README.md) · [离线画册和短片](https://github.com/Bin-H-17/dapple-for-codex/releases/tag/v0.4.0) · [题名、画家与借鉴](desktop/ART.md) · [许可](LICENSE)
+[English](README.md) · [九景画册与无声短片](https://github.com/Bin-H-17/dapple-for-codex/releases/tag/v0.4.0) · [作品与借鉴](desktop/ART.md) · [非商业许可原文](https://polyformproject.org/licenses/noncommercial/1.0.0)
 
-唐寅画[《桐阴清梦图》](https://www.dpm.org.cn/collection/paint/229559.html)，树下有个人坐在交椅上小憩。「疏影」省去了人物和交椅，树荫下空出来的地方，留给正在工作的人。
+读到一行的末尾，纸上亮了一小块。原来是片叶子，叫风吹得侧过了身。等它慢慢转回来，旁边的枝上，已经蹲着一只小雀了。
 
-疏影在 Windows 版 Codex 和 ChatGPT 窗口的页边绘制九幅小景。四幅合景各有一条线索把左右连起来。朝颜和松间雾居上，睡莲和空山居下。山脚比水面略高。中间留给聊天和输入。
+起初，我们特意给这只雀画了一根树枝。雀来，枝也来。哪有这么殷勤的树呢？后来，便把那根枝子擦了。它爱在哪儿歇，原有的几根就很好。
 
-![朝颜与松间雾在上，睡莲和空山在下](docs/placement.png)
+**疏影给 Windows 版 Codex 和 ChatGPT 添了九幅小景。** 默认的「桐阴」从窗口上缘落下来，淡淡地覆着几行字。其余八景留在页边。照常打字、选字、点链接就好。
 
-上图是代码绘制的模拟页面。实际运行时只显示两边的画，不显示字和印章。[默认窗口](docs/margins.png) · [合景](docs/合景.png) · [浅色](docs/preview.png) · [深色](docs/night.png)
+![桐阴，模拟阅读页右上方的枝头停着一只雀](docs/sparrow.png)
+
+*上图用自拟文字演示「树影入页」。[看原尺寸](docs/sparrow.png) · [四幅合景](docs/placement.png) · [浅色九景](docs/preview.png) · [深色九景](docs/night.png)*
 
 ## 先看一会儿
 
-解压[演示包](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.4.0/Dapple-0.4.0-gallery.zip)，在浏览器打开 `Dapple.html`，可逐景播放、暂停、查看作品出处。也可以直接打开 `Dapple.mp4` 看 108 秒无声短片。画册本身可以离线使用，只有点击外部参考链接才访问对应网站。
+[首发画册](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.4.0/Dapple-0.4.0-gallery.zip)里有一段 108 秒的无声短片。解压后打开 `Dapple.mp4`，或用浏览器打开 `Dapple.html` 逐景翻看。画册可以离线看，点击外部出处才会访问相应网站。
+
+画册收的是 [0.4.0 的页角树影](docs/桐阴.png)。想让叶影落到字上，或是等那只雀，需从当前主分支构建。仓库没有提供编译好的程序。
 
 ## 在 Windows 运行
 
-[下载 0.4.0 源码](https://github.com/Bin-H-17/dapple-for-codex/archive/refs/tags/v0.4.0.zip)并解压。需要 Windows x64、.NET Framework 4.8 和 PowerShell。阅读脚本后在解压根目录执行以下命令。
+在 Windows 11 x64、.NET Framework 4.8 上测试。另需 PowerShell 和目标桌面应用。[下载主分支源码](https://github.com/Bin-H-17/dapple-for-codex/archive/refs/heads/main.zip)，解压到新的文件夹，在含 README 的目录核对脚本后运行以下命令。
 
 ```powershell
 & '.\tools\build.ps1' -Test
 ```
 
-脚本使用系统自带的 C# 编译器，无需管理员权限或下载依赖。它会生成未签名的 `desktop\Dapple.exe`，由你手动启动。回到较宽的 Codex 或 ChatGPT 窗口，默认右上角会出现「桐阴」。
+脚本调用系统的 C# 编译器并运行测试，无需管理员权限，不下载依赖。测试通过后手动启动 `desktop\Dapple.exe`，回到较宽的 Codex 或 ChatGPT 桌面窗口。自行编译的程序没有发行商数字签名。
 
+- 「桐阴」里，风歇时叶子几乎不动。偶尔一阵风过来，叶片先后翻面，又慢慢停住。树影正午最短，早晚伸得更远。「静止」会同时定住风和日影。回到窗口时树影渐显，切去其他应用时立即隐藏。
 - 单击托盘绿叶收起或展开。右键换景、调浓淡和风速、切换中英文。托盘退出或再次运行同一程序即可关闭。下次启动恢复默认设置。
+- 右键取消「树影入页」可回到[页角版](docs/margins.png)。这一项仅在「桐阴」下出现，只对 Codex 和 ChatGPT 生效。指定左右、选择「靠下」或「加宽正文留白」会自动关闭入页。重新勾选会恢复随景布局。
+- 开启「树影入页」后，右键选择「枝头来客 → 请它来一次」。小雀有时从右往左上方掠过，有时在四根原枝中挑一根歇脚。偶尔，它会跳到邻枝上再歇一会儿。影子和叶影一样淡，可能掠过几行正文。想保留树影、关掉随机来访，可取消「偶尔来访」。窗口较窄时，请将窗口加宽。系统减少动画或勾选「静止」时小雀停访。
 - 「留白位置」有独立的左右和高度选项。可分别随景，或固定在上、下、左、右。仅在侧栏确已收起时选「已收起侧栏」。字栏较宽时选「加宽正文留白」。
 - 深色底请在「浓淡」中选择「深色页面」。「静止」可暂停动画。系统高对比度下收起，系统减少动画时静止。
 - 默认只跟随桌面版 Codex 和 ChatGPT。WorkBuddy 与 Claude 是可选的实验适配。浏览器标签不在此版本范围内。
 
 ## 九景
 
-| 景名 | 来处 | 等一会儿，会看见什么 |
-| --- | --- | --- |
-| 桐阴 | [明 · 唐寅《桐阴清梦图》](https://www.dpm.org.cn/collection/paint/229559.html) | 一枝先弯，两片宽叶绕叶柄转过来。 |
-| 空山 | [南宋 · 夏圭《山市晴岚》](https://www.metmuseum.org/art/collection/search/36005) | 两只鸟离开近岸，过些时候才到远岸。 |
-| 花信 | [江户 · 清原雪信《太平鸟、樱花与竹》](https://www.metmuseum.org/art/collection/search/77204) | 一阵风只带下一瓣，下一瓣要等很久。 |
-| 荷听雨 | [清 · 边寿民《荷叶水芦》](https://www.metmuseum.org/art/collection/search/49236) | 水珠沿着叶面走，落下后是三道细纹。 |
-| 隙光 | [丹麦 · 哈默修伊《阳光中的微尘》](https://hammershoi.smk.dk/artwork/sunbeams-or-sunshine-dust-motes-dancing-in-the-sunbeams/) | 让浮尘描出窗外的光，光角和色温随本机时刻变化。 |
-| 流萤 | [明治 · 铃木松年《宇治川月下萤》](https://www.metmuseum.org/art/collection/search/57166) | 两点光偶遇，同行一小段再分开。 |
-| 朝颜 | [江户 · 铃木其一《朝颜图屏风》](https://www.metmuseum.org/art/collection/search/48982) | 右边向上攀，左边往下垂，花架藏在中间。 |
-| 松间雾 | [桃山 · 长谷川等伯《松林图屏风》](https://emuseum.nich.go.jp/detail?content_base_id=100151&content_part_id=1&content_pict_id=3&langId=zh&webView=0) | 远松隐进雾里，树根一直没动。 |
-| 睡莲 | [法国 · 克洛德·莫奈《睡莲》三联画](https://www.moma.org/collection/works/80220) | 云的倒影比花走得快一些。 |
+唐寅的《桐阴清梦图》里，有个人在梧桐下小睡。我们把人和交椅都省了。树底下空出来的地方，正好搁下你读的这一页。
+
+| 景名 | 等一会儿，会看见什么 |
+| --- | --- |
+| 桐阴 | 小雀偶尔停一停，有时径直飞过去。枝条照旧随风摇着。 |
+| 空山 | 两只鸟离开近岸，过些时候才到远岸。 |
+| 花信 | 只落了一瓣。再看那枝花，半天也没动静。 |
+| 荷听雨 | 水珠沿着叶面走，落下后是三道细纹。 |
+| 隙光 | 让浮尘描出窗外的光，光角和色温随本机时刻变化。 |
+| 流萤 | 两点光偶遇，同行一小段再分开。 |
+| 朝颜 | 右边向上攀，左边往下垂，花架藏在中间。 |
+| 松间雾 | 远松隐进雾里，树根一直没动。 |
+| 睡莲 | 花还在原处，水里的云已经过去了。 |
+
+[九景的来处](desktop/ART.md)列出了每幅作品、馆藏链接和具体借鉴的细节。
 
 ## 隐私与边界
 
-程序读取前台窗口进程名、窗口类、几何与可见状态、缩放、少量遮挡采样、系统辅助功能偏好、本地时间和距上次输入的时间。它不读聊天、标题或具体按键，不截屏、不联网、不写配置、不注入宿主、不设置自启动。装饰是独立的鼠标可穿透窗口。
+程序检查前台进程名、窗口类、位置、大小、可见状态、缩放、局部遮挡和系统辅助功能偏好。「桐阴」和「隙光」按本地时刻调整投影，无需定位。仅在画面有动画且开启「操作时稍淡」时，程序向 Windows 查询距上次输入的时间。程序不读聊天、标题或具体按键，不截屏、不联网、不写配置、不注入宿主、不设置自启动。装饰是独立的鼠标可穿透窗口。
 
 页边位置按窗口几何估算。侧栏宽度、分栏、缩放、字号和界面变化都可能造成偏差。窄窗可能只剩一侧或全部收起。共享整个屏幕时可能连同疏影一起录入，可以先单击收起。
 
 ## 制作画册
 
+在本地工作树运行 `& '.\tools\build.ps1' -VerifyOnly -Reading`，可单独生成 `tests/out/reading.png`。再运行 `& '.\tests\out\Preview.exe' --visitor` 可生成落枝样张 `tests/out/sparrow.png`。样张均使用模拟页面，九景画册保留原来的页角版。
+
 以下步骤可选。静态预览使用本机中文字体。生成短片需要 PowerShell 7.4 或更新版本、带 libx264 的 FFmpeg，组装画册使用 Python 3.11 标准库。先确认工具路径对应可信的本机安装。
 
 ```powershell
-& '.\tools\build.ps1' -VerifyOnly -Preview
 & '.\tools\make-demo.ps1' -Ffmpeg (Get-Command ffmpeg.exe -CommandType Application | Select-Object -First 1).Source
 python -I -B -X utf8 '.\tools\booklet.py'
 ```
 
-画册写入 `docs/九景.html`，短片写入 `docs/Dapple.mp4`。可选的 `tests/booklet.py` 需要已安装的 Playwright for Python 与 Microsoft Edge，在独立离线环境里核对播放和出处。它们都不是运行桌面程序的依赖。
+制作脚本会重新绘制仓库内的预览图，请在干净副本中运行。画册写入 `docs/九景.html`，短片写入 `docs/Dapple.mp4`。可选的 `tests/booklet.py` 需要已安装的 Playwright for Python 与 Microsoft Edge，在独立离线环境里核对播放和出处。它们都不是运行桌面程序的依赖。
 
-## 参考与许可
+## 许可与出处
 
-灵感来自 [liliMozi 的 Hanako 树影](https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/desktop/src/react/components/LeavesOverlay.tsx)。题名、每一景从画里取了什么、具体使用的工具及其关系见 [ART.md](desktop/ART.md)。程序未移植外部项目源码或影片，也没有放入馆藏图。疏影是独立项目，与 OpenAI 无关。
+本项目源码公开，采用 [PolyForm Noncommercial License 1.0.0（官方原文）](https://polyformproject.org/licenses/noncommercial/1.0.0)。可在许可范围内使用、修改和分享。分发本项目或其中的示例（包括单独转发画册或短片）时，请一并提供[许可文本](LICENSE)或官方链接，并传递 [NOTICE](NOTICE) 中规定的声明。收费版、付费插件等未获本许可允许的商业用途，须事先另获权利人授权。
 
-本项目源码公开，使用 **[PolyForm Noncommercial 1.0.0](LICENSE)**。可在许可范围内学习、使用、修改和分享。分发时请一并提供许可文本或官方链接，并传递 [NOTICE](NOTICE) 中规定的声明。收费版、付费插件等未获本许可允许的商业用途，须事先另获权利人授权。具体范围以许可原文为准。
+题名、九景的画作、Hanako 带来的启发和开发工具详见[作品与借鉴](desktop/ART.md)。所有画面由项目代码绘制。疏影是独立项目，与 OpenAI 无关。
 
 [如何添一景](CONTRIBUTING.md) · [引用项目](CITATION.cff)

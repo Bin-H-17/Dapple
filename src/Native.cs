@@ -68,7 +68,6 @@ namespace MarginScenes
         [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
         [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
         [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr h);
-        [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr h);
         [DllImport("user32.dll")] public static extern IntPtr GetWindow(IntPtr h, uint kind);
         [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
         [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT pos);
@@ -91,7 +90,6 @@ namespace MarginScenes
         [DllImport("gdi32.dll")] public static extern IntPtr SelectObject(IntPtr dc, IntPtr obj);
         [DllImport("gdi32.dll")] public static extern bool DeleteDC(IntPtr dc);
         [DllImport("gdi32.dll")] public static extern bool DeleteObject(IntPtr obj);
-        [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr h);
         [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
 
         public static uint Idle()
@@ -109,20 +107,29 @@ namespace MarginScenes
         public static bool Contrast()
         {
             HIGHCONTRAST info = new HIGHCONTRAST {size = (uint)Marshal.SizeOf(typeof(HIGHCONTRAST))};
-            return GetContrast(0x42, info.size, ref info, 0) && (info.flags & 1) != 0;
+            bool success = GetContrast(0x42, info.size, ref info, 0);
+            return HideForContrast(success, info.flags);
+        }
+
+        internal static bool HideForContrast(bool success, uint flags)
+        {
+            // With an unknown accessibility setting, leave the host window clear.
+            return !success || (flags & 1) != 0;
         }
     }
 
-    // A single small premultiplied DIB backed by one memory DC for its whole lifetime.
+    // A single premultiplied DIB backed by one memory DC for its whole lifetime.
     internal sealed class Surface : IDisposable
     {
         public readonly int W, H;
         public readonly IntPtr Bits;
         internal readonly Breeze Wind;
+        internal readonly Canopy Shade;
         public readonly IntPtr Dc;
         private readonly IntPtr old, dib;
+        private bool disposed;
 
-        public Surface(int w, int h)
+        public Surface(int w, int h, bool canopy = false, int readingEnd = 0)
         {
             W = w; H = h;
             try {
@@ -135,12 +142,16 @@ namespace MarginScenes
                 old = Native.SelectObject(Dc, dib);
                 if (old == IntPtr.Zero || old == new IntPtr(-1)) throw new Win32Exception();
                 Bits = bits;
-                Wind = new Breeze(w, h);
+                if (canopy) Shade = new Canopy(w, h, readingEnd);
+                else Wind = new Breeze(w, h);
             } catch { Dispose(); throw; }
         }
 
         public void Dispose()
         {
+            if (disposed) return;
+            disposed = true;
+            if (Shade != null) Shade.Dispose();
             if (Wind != null) Wind.Dispose();
             if (old != IntPtr.Zero && old != new IntPtr(-1)) Native.SelectObject(Dc, old);
             if (dib != IntPtr.Zero) Native.DeleteObject(dib);
@@ -155,8 +166,11 @@ namespace MarginScenes
         private Garden garden;
         private byte lastAlpha;
         private Rectangle last;
-        private bool wasLeft;
-        private double lastTime = -1;
+        private bool wasLeft, lastDark;
+        private double lastSway;
+        private double lastTime = -1, lastVisit = -1;
+        private BirdVisit lastPlan;
+        private Sky lastSky;
         public Veil()
         {
             CreateHandle(new CreateParams {Caption="疏影 · Dapple", Width=1, Height=1,
@@ -185,24 +199,33 @@ namespace MarginScenes
         }
 
         public bool Present(Rectangle box, Scene mode, int slot, bool left, double phase, byte alpha, IntPtr onlyWhileActive,
-                            bool echo = false, bool dark = false, double sway = 1)
+                            bool echo = false, bool dark = false, double sway = 1, bool canopy = false, int readingEnd = 0,
+                            double visit = -1, BirdVisit plan = null, Sky sky = default(Sky))
         {
             bool invalid = false;
-            if (garden == null || mode != garden.Mode || slot != garden.Slot || echo != garden.Echo || dark != garden.Dark || garden.Sway != sway) {
+            if (canopy) {
+                if (garden != null) { garden.Dispose(); garden = null; }
+            } else if (garden == null || mode != garden.Mode || slot != garden.Slot || echo != garden.Echo || dark != garden.Dark || garden.Sway != sway) {
                 Garden next = new Garden(mode, slot, echo, dark, sway);
                 if (garden != null) garden.Dispose();
                 garden = next;
                 invalid = true;
             }
-            if (frame == null || frame.W != box.Width || frame.H != box.Height) {
-                Surface next = new Surface(box.Width, box.Height);
+            if (frame == null || frame.W != box.Width || frame.H != box.Height || (frame.Shade != null) != canopy
+                    || (canopy && frame.Shade.ReadingEnd != readingEnd)) {
+                Surface next = new Surface(box.Width, box.Height, canopy, readingEnd);
                 if (frame != null) frame.Dispose();
                 frame = next;
                 invalid = true;
             }
-            if (invalid || wasLeft != left || lastTime != phase) {
-                frame.Wind.Render(garden, phase, left, frame.Bits);
-                lastTime = phase; wasLeft = left;
+            if (invalid || !sky.Same(lastSky) || (canopy && lastAlpha != alpha) || wasLeft != left || lastTime != phase || lastVisit != visit || lastPlan != plan || lastDark != dark || lastSway != sway) {
+                if (canopy) frame.Shade.Render(phase, dark, sway, frame.Bits, visit, plan, alpha, sky);
+                else {
+                    garden.Sun = sky;
+                    frame.Wind.Render(garden, phase, left, frame.Bits);
+                }
+                lastSky = sky;
+                lastTime = phase; lastVisit = visit; lastPlan = plan; wasLeft = left; lastDark = dark; lastSway = sway;
             } else if (Visible && lastAlpha == alpha && last == box) {
                 return false;
             }
@@ -211,7 +234,7 @@ namespace MarginScenes
             Native.POINT pos = new Native.POINT(box.X, box.Y);
             Native.POINT size = new Native.POINT(frame.W, frame.H);
             Native.POINT zero = new Native.POINT();
-            Native.BLEND b = new Native.BLEND { opacity = alpha, format = 1 };
+            Native.BLEND b = new Native.BLEND { opacity = canopy ? (byte)255 : alpha, format = 1 };
             if (!Native.UpdateLayeredWindow(Handle, IntPtr.Zero, ref pos, ref size, frame.Dc, ref zero, 0, ref b, 2))
                 throw new Win32Exception();
             if (!Visible && !Native.SetWindowPos(Handle, Native.Topmost, 0, 0, 0, 0, 0x53))

@@ -106,10 +106,12 @@ nav button{font-size:14px;gap:11px}
  <details>
    <summary>题名、构图与出处</summary>
    <p>中文题名取自<a href="https://dfzb.suzhou.gov.cn/dfzb/fzxh/201704/298ecfc1035f44b4b24ed541427af4d5.shtml" target="_blank" rel="noreferrer noopener">林逋《山园小梅》</a>。英文 Dapple 取意于<a href="https://www.poetryfoundation.org/poems/44399/pied-beauty" target="_blank" rel="noreferrer noopener">霍普金斯《Pied Beauty》</a>里的 dappled things。朝颜和松间雾在上，睡莲和空山在下。取景参考了<a href="https://www.osgf.org/blog/2024/3/27/borrowedscenery" target="_blank" rel="noreferrer noopener">园林里的仰借、俯借和远借</a>。</p>
-   <p>从<a href="https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/desktop/src/react/components/LeavesOverlay.tsx" target="_blank" rel="noreferrer noopener"> liliMozi 的 Hanako 树影</a>借了上方入画、明处透出原页的想法。桌面版只在页边留白里绘制，正文和输入区留给你。九幅小景取意于不同的作品，枝叶与动作由本项目用代码重新绘制。</p>
+   <p>从<a href="https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/desktop/src/react/components/LeavesOverlay.tsx" target="_blank" rel="noreferrer noopener"> liliMozi 的 Hanako 树影</a>借了上方入画、明处透出原页的想法。画册展示「桐阴」的页角版。用当前源码构建时，淡影默认也会落在正文上方的几行字上。九幅小景取意于不同的作品，枝叶与动作由本项目用代码重新绘制。</p>
    <p>参考了 Weiser 和 Brown 关于<a href="https://calmtech.com/papers/designing-calm-technology" target="_blank" rel="noreferrer noopener">周边注意</a>的讨论、<a href="https://tian.nju.edu.cn/plantae/25031/list.htm" target="_blank" rel="noreferrer noopener">梧桐的叶形</a>、<a href="https://theme.npm.edu.tw/selection/Article.aspx?sNo=04000966" target="_blank" rel="noreferrer noopener">马远的斜枝与留白</a>与<a href="https://plato.stanford.edu/entries/japanese-aesthetics/" target="_blank" rel="noreferrer noopener">物哀</a>的美学。画名部分为中文意译，原作和归属以各馆记录为准。</p>
    <p>画册截取每景 12 秒，桌面版中的动作会有更长的停顿。预览由 Windows 自带的 .NET Framework 与 GDI+ 生成，使用 FFmpeg 和 x264 编码，无音轨。画册不含馆藏图、其他项目的影片或聊天内容。</p>
- </details>
+  <p>疏影 · Dapple　© 2026 H.Bin。<a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noreferrer noopener">PolyForm 非商业许可 1.0.0</a>。分发时请随附许可或链接及项目的 <a href="https://github.com/Bin-H-17/dapple-for-codex/blob/main/NOTICE" target="_blank" rel="noreferrer noopener">NOTICE 声明</a>。</p>
+   <p style="overflow-wrap:anywhere">@@NOTICES@@</p>
+  </details>
  <span class="privacy">本地画册　仅点击出处时访问外部网站</span>
  </div>
 </footer>

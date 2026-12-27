@@ -174,7 +174,8 @@ namespace MarginScenes
         {
             double c=Math.Cos(branch*Math.PI/180),s=Math.Sin(branch*Math.PI/180);
             double u=x-px,v=y-py;
-            Lay(g,layer,dx+(c-1)*u-s*v,dy+s*u+(c-1)*v,branch+twist,x,y,fold,bend);
+            uint exposure=(uint)Math.Round(256*Math.Max(.74,Math.Min(1,fold)));
+            Lay(g,layer,dx+(c-1)*u-s*v,dy+s*u+(c-1)*v,branch+twist,x,y,fold,bend,false,exposure);
         }
 
         // A common gust and a lagging tip. The same physical drift is applied to
@@ -182,11 +183,11 @@ namespace MarginScenes
         private void LeafWind(Frame g, double time)
         {
             double t=time-(Echo?.82:0), side=Echo?-1:1;
-            double gust=Sway*(.44+.68*Ease(.5+.39*Wave(t,29.7,0)+.22*Wave(t,17.9,1.8)));
+            double gust=Sway*Sun.Gust(t);
             double stem=side*gust*(.84*Wave(t,10.1,.19)+.34*Wave(t,6.8,.71)+.22*Wave(t,21.7,-.5));
             double tip=side*gust*(.85*Wave(t-.46,10.1,.19)+.34*Wave(t,5.8,2.4)+.24*Wave(t,15,1.2));
             double leaf=side*gust*(.88*Wave(t-.68,10.1,.19)+.26*Wave(t,4.15,.95));
-            double haze=side*Sway*Wave(t,19.2,-.6), lift=gust*Wave(t,9.8,1.32);
+            double haze=side*gust*Wave(t,19.2,-.6), lift=gust*Wave(t,9.8,1.32);
             Lay(g,0,11*haze,6*lift,2.6*haze,301,5);
             Lay(g,1,2.6*stem,1.3*lift,4.65*stem,335,0);
             Lay(g,2,1.3*tip,2.2*lift,4.25*tip,354,12);

@@ -1,12 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite this software if you use it in your work. For artistic references, see desktop/ART.md."
+message: "Please cite this software if you use it in your work and identify the commit or release you used. For artistic references, see desktop/ART.md."
 title: "Dapple · 疏影"
 type: software
 authors:
   - name: "H.Bin"
     website: "https://github.com/Bin-H-17"
-version: "0.4.0"
-date-released: 2026-12-26
 license: PolyForm-Noncommercial-1.0.0
 repository-code: "https://github.com/Bin-H-17/dapple-for-codex"
 url: "https://github.com/Bin-H-17/dapple-for-codex"

@@ -41,12 +41,15 @@ internal static class Observe
         if (layers.Count != 2) { Console.WriteLine("Expected two panels, found " + layers.Count); return 4; }
         int seconds = args.Length > 0 ? Math.Max(1, Math.Min(300, int.Parse(args[0]))) : 30;
         Dictionary<string,Bucket> sums = new Dictionary<string,Bucket>();
-        Target target = new Target { AlsoWorkBuddy=true, AlsoClaude=true };
+        Target target = new Target {
+            AlsoWorkBuddy = Array.IndexOf(args, "--workbuddy") >= 0,
+            AlsoClaude = Array.IndexOf(args, "--claude") >= 0
+        };
         Stopwatch clock = Stopwatch.StartNew();
         string previous = "";
         double previousTime = 0, cpu = 0, ws = 0, privateMB = 0;
         int badFocus = 0, through = 0, back = 0, badBound = 0, covered = 0, high = 0, low = Int32.MaxValue;
-        Console.WriteLine("Local {0:yyyy-MM-dd HH:mm:ss} | PID {1} | {2} logical CPUs", DateTime.Now, shade.Id, Environment.ProcessorCount);
+        int activeSamples = 0, awaySamples = 0;
         do {
             if (shade.HasExited) { Console.WriteLine("App closed"); return 5; }
             IntPtr fg = Native.GetForegroundWindow();
@@ -69,9 +72,14 @@ internal static class Observe
                 if (!sums.ContainsKey(status)) sums.Add(status, new Bucket());
                 Bucket b = sums[status]; b.Cpu += cost - cpu; b.Duration += now - previousTime; ++b.Samples;
                 if (shown && !eligible) ++back;
+                if (!shown && !eligible) ++awaySamples;
+                if (shown && eligible) ++activeSamples;
                 if (shown && eligible) foreach (Rectangle box in rects) {
                     bool valid=false;
                     for (int flags=0; flags<4 && !valid; ++flags) {
+                        if (target.IsCodex && flags < 2 && box == Target.Position(fg, flags!=0, false, Scene.Leaves, HeightBand.ByScene, true).Right) {
+                            valid = true; break;
+                        }
                         foreach (Scene height in new[]{Scene.Leaves,Scene.Pond,Scene.Mountains}) {
                             Margins expected = Target.Position(fg, (flags&1)!=0, (flags&2)!=0, height);
                             valid = box==expected.Left || box==expected.Right || box==Target.Arrange(expected,Sides.Both,true).Left;
@@ -79,8 +87,8 @@ internal static class Observe
                         }
                     }
                     if (!valid) ++badBound;
-                    for (int a = 1; a <= 3; ++a) {
-                        IntPtr hit = Native.WindowFromPoint(new Native.POINT(box.Left + box.Width * a / 4, box.Top + box.Height * a / 4));
+                    for (int a = 1; a < 10; a+=2) for (int bRow = 1; bRow < 6; bRow+=2) {
+                        IntPtr hit = Native.WindowFromPoint(new Native.POINT(box.Left + box.Width * a / 10, box.Top + box.Height * bRow / 6));
                         if (Native.GetAncestor(hit, 2) == fg) ++through;
                         if (layers.Contains(hit)) ++covered;
                     }
@@ -101,6 +109,13 @@ internal static class Observe
         }
         Console.WriteLine("Peak WS {0:F2} MiB, private {1:F2} MiB, GDI {2}-{3}", ws, privateMB, low, high);
         Console.WriteLine("Hit target={0} hit overlay={1} overlay focused={2} visible away={3} wrong bounds={4}", through, covered, badFocus, back, badBound);
-        return (covered + badFocus + back + badBound) == 0 ? 0 : 6;
+        Console.WriteLine("Visible target samples={0}, hidden away samples={1}", activeSamples, awaySamples);
+        if (covered + badFocus + back + badBound > 0) return 6;
+        if (activeSamples == 0 || through == 0) {
+            Console.WriteLine("Inconclusive: no visible target hit. Bring the target window to the front.");
+            return 7;
+        }
+        if (awaySamples == 0) Console.WriteLine("Not observed: hiding on switch to another app.");
+        return 0;
     }
 }

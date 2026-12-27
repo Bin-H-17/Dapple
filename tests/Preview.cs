@@ -83,7 +83,7 @@ internal static class Preview
     }
 
     // Geometry only, no user pixels or chat strings. Model of a 2560 x 1528, 150% window.
-    private static Bitmap Page(int width,int height,Scene scene=Scene.Leaves,HeightBand band=HeightBand.ByScene)
+    private static Bitmap Page(int width,int height,Scene scene=Scene.Leaves,HeightBand band=HeightBand.ByScene,bool reading=false)
     {
         Bitmap image=new Bitmap(width,height,PixelFormat.Format32bppPArgb);
         Color text=Color.FromArgb(65,71,68), grey=Color.FromArgb(127,126,112);
@@ -100,7 +100,7 @@ internal static class Preview
                 g.DrawLine(p,389,54,389,1528);g.DrawLine(p,389,54,2560,54);
             }
             Label(g,"文件      编辑      视图      帮助",50,13,21,grey);
-            Label(g,"Codex",23,72,27,text,true);
+            Label(g,"书桌",23,72,27,text,true);
             Label(g,"新聊天",24,142,23,text);
             Label(g,"项目",24,236,20,grey);
             FillRound(g,new Rectangle(11,278,359,50),15,Color.FromArgb(231,228,213),Color.Transparent);
@@ -108,21 +108,143 @@ internal static class Preview
             Label(g,"最近",24,407,20,grey);
             string[] rows={"窗边的树影","风吹动的几种方式","纸与墨","留白的位置"};
             for(int i=0;i<rows.Length;i++) Label(g,rows[i],28,464+i*54,22,text);
-            Label(g,"绘画笔记   /   构图",422,74,22,text,true);
-            int index=(int)scene;
-            Label(g,"图   录      /      "+(index+1).ToString("00"),924,348,21,grey);
-            Label(g,Garden.Titles[index],922,419,54,text,true);
-            Label(g,References[index],923,541,29,text);
-            Label(g,Notes[index],923,635,27,text);
-            Label(g,Target.IsLow(scene,band)?"下方留白":"上方留白",924,786,23,grey);
+            Label(g,reading?"绘画笔记   /   光和影":"绘画笔记   /   构图",422,74,22,text,true);
+            if(reading) Reading(g,text,Color.FromArgb(80,84,75));
+            else {
+                int index=(int)scene;
+                Label(g,"图   录      /      "+(index+1).ToString("00"),924,348,21,grey);
+                Label(g,Garden.Titles[index],922,419,54,text,true);
+                Label(g,References[index],923,541,29,text);
+                Label(g,Notes[index],923,635,27,text);
+                Label(g,Target.IsLow(scene,band)?"下方留白":"上方留白",924,786,23,grey);
+            }
             FillRound(g,new Rectangle(924,1252,1103,250),33,Color.FromArgb(244,237,218),border);
-            Label(g,"和 Codex 一起工作",956,1287,24,Color.FromArgb(163,162,144));
+            Label(g,"在这里写字",956,1287,24,Color.FromArgb(163,162,144));
             Label(g,"＋",955,1427,33,text);
             using(Brush b=new SolidBrush(text)) g.FillEllipse(b,1958,1426,44,44);
             Label(g,"↑",1969,1431,23,Color.White);
             Label(g,"示意页面",26,1460,19,grey);
         }
         return image;
+    }
+
+    // A synthetic reading sample. The background never comes from the desktop.
+    private static void Reading(Graphics g,Color text,Color grey)
+    {
+        Color link=Color.FromArgb(61,91,68);
+        Label(g,"投影的大小",923,193,28,text,true);
+        Label(g,"上午的阳光从窗外照进来。把一张白纸平放在桌上，在纸和窗之间举起一片叶子，",923,265,24,text);
+        Label(g,"慢慢把它移近纸面。留意叶柄和叶尖，它们的影子会先后变得清楚。",923,308,24,text);
+        Label(g,"如果把灯看成一个点，怎样估计影子的宽度？",923,389,24,text,true);
+        Label(g,"设光源到叶片的距离为 a，叶片到纸面的距离为 b。叶片和纸面平行时，可以从两组",923,451,24,text);
+        Label(g,"相似三角形读出影子与叶片的宽度之比。",923,494,24,text);
+        using(Font f=new Font("Cambria Math",34,FontStyle.Regular,GraphicsUnit.Pixel))
+        using(Brush brush=new SolidBrush(text))
+            g.DrawString("M = (a + b) / a = 1 + b / a",f,brush,944,579,StringFormat.GenericTypographic);
+        using(Pen guide=new Pen(grey,1.7f))
+        using(Pen core=new Pen(link,5))
+        using(Brush dot=new SolidBrush(link)) {
+            g.DrawLine(guide,1665,616,1953,548);g.DrawLine(guide,1665,616,1953,684);
+            g.DrawLine(core,1825,578,1825,654);g.DrawLine(core,1953,548,1953,684);
+            g.FillEllipse(dot,1660,611,10,10);
+            Label(g,"a",1741,630,19,grey);Label(g,"b",1882,630,19,grey);
+        }
+        Label(g,"图 1   光源、叶片与纸面",1713,707,19,grey);
+        Label(g,"换用一扇透光的窗，光会从许多方向照来。纸上有些地方只被叶子挡去了一部分光，",923,801,24,text);
+        Label(g,"边缘也就有了从深到浅的过渡。",923,844,24,text);
+        Label(g,"参看图 1",923,750,22,link,true);
+        using(Pen underline=new Pen(link,1)) g.DrawLine(underline,924,783,1011,783);
+        Label(g,"再试一次",923,1029,24,text,true);
+        Label(g,"保持两者间距不变，轻轻转动叶柄。先看一眼它的影子，再看叶片本身。",923,1090,24,text);
+    }
+
+    private static void ReadingPreview(Stream film,bool visitor=false)
+    {
+        const int width=2560, height=1528;
+        int fps=visitor ? 30 : 18;
+        Rectangle window=new Rectangle(0,0,width,height);
+        Margins wide=Target.Layout(window,window,144,false,false,Scene.Leaves,HeightBand.ByScene,true);
+        Rectangle box=wide.Right;
+        int w=film==null?width:1600, h=film==null?height:956;
+        byte[] bytes=film==null?null:new byte[w*h*4];
+        using(Bitmap page=Page(width,height,Scene.Leaves,HeightBand.ByScene,true))
+        using(Surface frame=new Surface(box.Width,box.Height,true,wide.ReadingEnd))
+        using(Bitmap mask=new Bitmap(box.Width,box.Height,box.Width*4,PixelFormat.Format32bppPArgb,frame.Bits))
+        using(Bitmap canvas=new Bitmap(w,h,PixelFormat.Format32bppPArgb))
+        using(Graphics g=Graphics.FromImage(canvas)) {
+            var fade=new ShadeFade();
+            g.ScaleTransform(w/(float)width,h/(float)height);
+            g.InterpolationMode=InterpolationMode.HighQualityBilinear;
+            // Deterministic examples. Only the gaps are shortened, never the flight.
+            BirdVisit[] reel=visitor ? new[] {
+                new BirdVisit(3,new Random(8),0), new BirdVisit(-1,new Random(12)),
+                new BirdVisit(2,new Random(6))
+            } : new BirdVisit[0];
+            double seconds=visitor?0:12;
+            foreach(BirdVisit item in reel) seconds+=item.Duration+.60;
+            for(int i=0;i<(film==null?1:Math.Ceiling(fps*seconds));i++) {
+                double time=film==null?(visitor?reel[0].Land+1.05:2.25):i/(double)fps;
+                double age=time;
+                BirdVisit plan=null;
+                foreach(BirdVisit item in reel) {
+                    if(age<item.Duration+.60) { plan=item; break; }
+                    age-=item.Duration+.60;
+                }
+                // The reading reel opens and closes on bare paper. The visitor
+                // examples start at rest, with the full window already visible.
+                byte exposure=202;
+                if(film!=null && !visitor)
+                    exposure=fade.Advance(202,false,null,i==0?0:1.0/fps,time>=seconds-2);
+                frame.Shade.Render(time,false,1,frame.Bits,age,plan,exposure,new Sky(0,15));
+                g.DrawImage(page,window,0,0,width,height,GraphicsUnit.Pixel);
+                g.DrawImage(mask,box,0,0,box.Width,box.Height,GraphicsUnit.Pixel);
+                g.Flush();
+                if(film==null) {
+                    canvas.Save(visitor?@"tests\out\sparrow.png":@"tests\out\reading.png",ImageFormat.Png);
+                    return;
+                }
+                BitmapData data=canvas.LockBits(new Rectangle(0,0,w,h),ImageLockMode.ReadOnly,canvas.PixelFormat);
+                try { Marshal.Copy(data.Scan0,bytes,0,bytes.Length); } finally { canvas.UnlockBits(data); }
+                film.Write(bytes,0,bytes.Length);
+            }
+        }
+    }
+
+    // A clock is shown only on this offline study. Hold the wind still so the
+    // displacement of the same leaf tip is visible over six simulated hours.
+    private static void Sundial(Stream film)
+    {
+        const int w=1200,h=600,depth=510,frames=216;
+        byte[] bytes=new byte[w*h*4];
+        using(Surface frame=new Surface(w,depth,true,882))
+        using(Bitmap shadow=new Bitmap(w,depth,w*4,PixelFormat.Format32bppPArgb,frame.Bits))
+        using(Bitmap paper=new Bitmap(w,h,PixelFormat.Format32bppPArgb))
+        using(Graphics g=Graphics.FromImage(paper))
+        using(Pen line=new Pen(Color.FromArgb(195,188,165),1))
+        using(Brush dot=new SolidBrush(Color.FromArgb(135,122,83))) {
+            Color ink=Color.FromArgb(84,88,72);
+            g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
+            g.SmoothingMode=SmoothingMode.AntiAlias;
+            for(int i=0;i<frames;i++) {
+                double u=Garden.Ease((i-9.0)/(frames-19));
+                int minutes=(int)Math.Round(360*u);
+                frame.Shade.Render(0,false,0,frame.Bits,exposure:202,sky:new Sky(0,12+6*u));
+                g.Clear(Paper);
+                g.DrawImageUnscaled(shadow,0,0);
+                Label(g,"桐阴   /   日影",46,531,21,ink,true);
+                Label(g,String.Format("{0:00}:{1:00}",12+minutes/60,minutes%60),1080,530,23,ink);
+                g.DrawLine(line,224,546,1020,546);
+                for(int k=0;k<=6;k++) {
+                    float x=224+796*k/6f;
+                    g.DrawLine(line,x,541,x,551);
+                }
+                g.FillEllipse(dot,(float)(218+796*u),540,12,12);
+                g.Flush();
+                BitmapData d=paper.LockBits(new Rectangle(0,0,w,h),ImageLockMode.ReadOnly,paper.PixelFormat);
+                try { Marshal.Copy(d.Scan0,bytes,0,bytes.Length); } finally { paper.UnlockBits(d); }
+                film.Write(bytes,0,bytes.Length);
+            }
+        }
     }
 
     private static void Pages(string dir)
@@ -235,7 +357,7 @@ internal static class Preview
         Label(g,Captions[chapter],x,367,20.5f,text);
         using(Pen pen=new Pen(Color.FromArgb(113,muted),1.2f)) g.DrawLine(pen,x+1,449,x+67,449);
         Label(g,References[chapter],x,476,16.0f,muted);
-        Label(g,"Windows     /     Codex   +   ChatGPT",x,653,14.2f,muted);
+        Label(g,"Dapple     /     Windows",x,653,14.2f,muted);
     }
 
     // Draw directly from scene code. No screenshots or imported art. The same film
@@ -301,7 +423,7 @@ internal static class Preview
             g.DrawString("疏影",han,ink,450,151,StringFormat.GenericTypographic);
             g.DrawLine(line,661,176,661,229);
             g.DrawString("Dapple",latin,blue,706,153,StringFormat.GenericTypographic);
-            Label(g,"Nine scenes for Codex and ChatGPT on Windows",451,289,22.5f,Color.FromArgb(72,92,82));
+            Label(g,"Nine quiet scenes for Windows",542,289,22.5f,Color.FromArgb(72,92,82));
             image.Save(Path.Combine(dir,"cover.png"),ImageFormat.Png);
         }
     }
@@ -337,6 +459,11 @@ internal static class Preview
 
     public static void Main(string[] args)
     {
+        if(args.Length>0 && args[0]=="--sun-film") { using(Stream stream=Console.OpenStandardOutput()) Sundial(stream); return; }
+        if(args.Length>0 && args[0]=="--visitor") { ReadingPreview(null,true); return; }
+        if(args.Length>0 && args[0]=="--visitor-film") { using(Stream stream=Console.OpenStandardOutput()) ReadingPreview(stream,true); return; }
+        if(args.Length>0 && args[0]=="--reading") { ReadingPreview(null); return; }
+        if(args.Length>0 && args[0]=="--reading-film") { using(Stream stream=Console.OpenStandardOutput()) ReadingPreview(stream); return; }
         if(args.Length>0 && args[0]=="--reel") { using(Stream stream=Console.OpenStandardOutput()) Album(stream,null); return; }
         string output=args.Length>0?args[0]:"docs";
         Directory.CreateDirectory(output);

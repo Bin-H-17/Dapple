@@ -5,6 +5,7 @@ $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {
     if (-not [IO.Path]::IsPathFullyQualified($Ffmpeg) -or -not (Test-Path -LiteralPath $Ffmpeg -PathType Leaf)) {throw 'FFmpeg is needed only to encode this optional preview.'}
+    if ([IO.Path]::GetFileName($Ffmpeg) -ne 'ffmpeg.exe') {throw 'Expected a trusted ffmpeg.exe path.'}
     & '.\tools\build.ps1' -VerifyOnly -Preview
     if ($LASTEXITCODE -ne 0) { throw 'Preview compile failed' }
     $tempMovie = 'tests\out\Dapple-preview.mp4'

@@ -1,6 +1,6 @@
 # 疏影 · Dapple
 
-0.4.0　·　Windows 桌面版　·　独立爱好者作品，与 OpenAI 无关
+疏影开发版　·　Windows 桌面版　·　独立爱好者作品，与 OpenAI 无关
 
 ## 题名
 
@@ -8,15 +8,23 @@
 
 英文名 Dapple 从 Gerard Manley Hopkins 的 [*Pied Beauty*](https://www.poetryfoundation.org/poems/44399/pied-beauty) 中取意。诗人留意到天空、鱼鳞与田地上斑驳的颜色。[Dapple 的词义](https://dictionary.cambridge.org/dictionary/english/dapple)也包含明暗相间的光斑。中文取影，英文取光。
 
+## 写在页首
+
+中文介绍读了朱自清的[《荷塘月色》](https://zh.wikisource.org/wiki/荷塘月色)和老舍的[《想北平》](https://zh.wikisource.org/wiki/想北平)。前一篇写光，也写光隔着树落到了什么地方。这里从行末的几个字写起。后一篇说到心爱的城，常常落在院子里寻常的花和菜上。这里也留了一句家常话，说我们给小雀画过的那根多余的枝子。
+
+For the English introduction we read Emily Dickinson’s [*A Bird came down the Walk*](https://poets.org/poem/bird-came-down-walk-328) and Robert Frost’s [*Dust of Snow*](https://poets.org/poem/dust-snow/print). Dickinson follows the bird closely enough to catch a glance. Frost gives a small disturbance in a tree just enough room to change the course of an afternoon. We took the scale of those observations and set them beside a line of type.
+
 ## 位置
 
 园林营造里有[仰借、俯借、远借](https://www.osgf.org/blog/2024/3/27/borrowedscenery)的分法。这里借它安排目光的高度。朝颜的藤梢和松间雾的树冠挂在上方。睡莲贴近下方，两边的花瓣在同一片水里。空山留在下半幅，山脚抬高一些，让远处多出一段水面。
 
 四景各自成对，主次不同，共用高度、比例和时间。中间留给原有页面。位置来自窗口尺寸和缩放比例的估算，程序不追踪视线。
 
-## 为什么留白
+## 树影怎样落下来
 
-最初的灵感来自 **liliMozi 的 Hanako**。我们查阅了 [OpenHanako 的 LeavesOverlay 组件](https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/desktop/src/react/components/LeavesOverlay.tsx)，并对照其[原始叶影的公开预览](https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/desktop/src/assets/textures/leaves-overlay.mp4)。实际借鉴两点。枝叶由同一处上缘垂入，让人感到画外还有树。亮处保留原页，暗处留下透光的影子。桌面版用局部透明度和独立运动的叶柄实现这层关系。上游仓库该版本的 [LICENSE](https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/LICENSE) 为 Apache-2.0。这里只借鉴视觉思路，未复制其源码、视频或树形数据。
+最初的灵感来自 **liliMozi 的 Hanako**。我们查阅了 [OpenHanako 的 LeavesOverlay 组件](https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/desktop/src/react/components/LeavesOverlay.tsx)，并对照其[原始叶影的公开预览](https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/desktop/src/assets/textures/leaves-overlay.mp4)。组件将约 40 秒的竖幅影像正放、倒放，以 `cover` 铺满窗口。暖白底层上，视频以 0.28 的图层不透明度作正片叠底。亮处接近纸色，深处才显影。
+
+「树影入页」借了宽屏裁切后的一段疏密。中线偏右有一簇较实的叶子，另一枝从画外伸向左上方，两枝之间透出纸色。左下方留亮。读到一半，可能只有行末的几个字稍稍暗了一点。Windows 版在单张透明画幅上计算三层虚实，分别弯曲枝条、转动叶片，叠在一起也有浓度上限。没有铺白色底膜。上游仓库该版本的 [LICENSE](https://github.com/liliMozi/openhanako/blob/9a6cabf8c513db5edc6cf8179a538c9075885c6e/LICENSE) 为 Apache-2.0。这里只借鉴视觉思路，未复制其源码、视频或树形数据。
 
 [Mark Weiser 与 John Seely Brown 的《Designing Calm Technology》（1995）](https://calmtech.com/papers/designing-calm-technology)给了交互上的依据。人可以自己决定何时从字里抬眼，所以画面不会在任务完成时庆祝，也不因长时间没操作而放大。它不分析视线，不猜测心情。这些是设计选择，未作疗效或工作效率测试。
 
@@ -24,13 +32,39 @@
 
 这里写的是我们从作品中选择的部分。题名有中文意译，作者和原名以各馆记录为准。画家没有参与或背书本项目。
 
-### 桐阴　·　一角入画
+### 桐阴　·　树影入页与一角入画
 
 [明 · 唐寅《桐阴清梦图》 · 故宫博物院](https://www.dpm.org.cn/collection/paint/229559.html)
 
-唐寅画梧桐，树下有人合眼小憩。这里省去人物和交椅，把树荫下的空处留给读字的人。枝梢先弯，宽叶绕叶柄翻面。灰影深处透出一点绿，风小下来时，叶尖还会晃一晃。
+唐寅画梧桐，树下有人合眼小憩。这里省去人物和交椅，把树荫下的空处留给读字的人。枝梢先弯，宽叶绕叶柄翻面。一片叶侧过身，纸上透出一小块亮色。旁边的叶子正好翻向另一面，影子慢慢合上。灰影深处透出一点绿，风小下来时，叶尖还会晃一晃。
 
-形状参考[南京大学植物资料中的梧桐](https://tian.nju.edu.cn/plantae/25031/list.htm)。用偏心的叶尖、不等大的侧裂与长叶柄，区分宽阔的正面、斜折的侧面和失焦的背影。
+电脑上的一天给了影子长短。把同一根枝梢从正午留到傍晚六点，它离画幅上缘的垂直距离会增加约四分之一。这里按本地时钟作画，不用经纬度。风有自己的节奏，先吹到右边，有时歇上好一会儿。日影的几何和阵风参数见 [Canopy.cs](../src/Canopy.cs)。
+
+页角版的形状参考[南京大学植物资料中的梧桐](https://tian.nju.edu.cn/plantae/25031/list.htm)。用偏心的叶尖、不等大的侧裂与长叶柄，区分宽阔的正面、斜折的侧面和失焦的背影。
+
+#### 枝头来客　·　A Brief Visit
+
+北宋崔白的[《寒雀图》][sparrows]里，九只麻雀各有姿态。我们把这几只雀的动静，借给了一只小雀。斜着身子掠过的姿态，取意于郑振铎的《燕子》（参见人教版《语文》三年级下册第一单元第 2 课，课文有改动）。从右往左上方飞的路线由我们按页面布局安排。
+
+树影里原有四处可以落脚。它有时只抬一抬尾尖，有时低头，稍停，偏过脸看一眼。这个小动作来自冯骥才的[《珍珠鸟》][finch]。也有时，它就静静地待着。读过几行，才发觉枝上有只雀。风里的枝条本来就在那里。早先我们给雀单画了一枝，后来把它删了。
+
+偶尔，它向邻枝一跳，只略略开一下翅，落稳后还会再待一会儿。Chin 与 Lentink 记录了[太平洋鹦哥的短距离跨枝动作][bound]，在最短的那段距离上，有的只拍了半翅，有的甚至没有拍翅。一趟来访至多跳一次。它跳过之后，接下来至少三次来访都不会再跳。这里借了那一下轻巧的动作，也参考了文中用剩余距离与接近速度描述减速的办法。
+
+小雀[落枝][touchdown]前先用翅膀减速。脚趾抓住枝条，胸腹还往前送了一点，双腿一屈才站稳。[离枝][liftoff]时，脚还蹬在枝上，身体已经向前，第一下振翅随之而来。两项研究观察的是斑胸草雀与姬地鸠。动作的时间、幅度和出现概率由我们按屏幕上的观感调整。疏影用代码画出小雀，安排飞行路线和节奏，未使用馆藏图，也不读取页面文字。
+
+The nine sparrows in [Cui Bai’s Northern Song handscroll][sparrows] lend their poses to a single bird. The slant of the bird in flight comes from Zheng Zhenduo’s *Swallows*. We chose a course from right to upper left to suit the page.
+
+Four branches offer a perch. The sparrow might flick its tail or dip its head, pause and glance sideways, as the bird does in [Feng Jicai’s *The Zebra Finch*][finch]. Sometimes it sits so still that you read a few more lines before you notice it. The branches sway as always. The shadows stay just as light.
+
+Once in a while it bounds to a nearby twig, barely opening its wings. In [Chin and Lentink’s study of Pacific parrotlets][bound], the shortest crossings sometimes took only a partial wingbeat, or none at all. In Dapple, one hop is followed by at least three visits without another. We borrowed that gesture and the idea of relating remaining distance to approach speed.
+
+On [landing][touchdown], the wings slow the approach. The toes grip first and the legs bend as the breast carries forward. At [takeoff][liftoff], the legs push the body forward into the first downstroke. Both studies observed zebra finches and diamond doves. We chose the timing, distances and frequency for the screen. Dapple draws and animates the sparrow in code, without using the museum image or reading the page.
+
+[sparrows]: https://www.dpm.org.cn/collection/paint/228138.html
+[finch]: https://pickbuy.tongji.edu.cn/Baseinfo/Product?ID=12617712
+[liftoff]: https://pubmed.ncbi.nlm.nih.gov/22972887/
+[touchdown]: https://pubmed.ncbi.nlm.nih.gov/24855670/
+[bound]: https://lentinklab.com/wp-content/uploads/2022/06/1510350738_2017-bimodal-locomotion-chin.pdf
 
 ### 空山　·　两侧合景
 
@@ -85,6 +119,8 @@
 莫奈把水面铺过三块画布。这里借倒映的天光、断续的色笔和无地平线的视角，把两边接成一池水。水面、倒影和浮叶各有速度。小朵睡莲几乎停在原地，附近的色光轻轻错开。
 
 ## 素材与工具边界
+
+- [阅读页样张程序](../tests/Preview.cs)采用自拟文字与示意图。文字对比计算参照 [W3C 的相对亮度与对比度定义](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)，用来核对样张的纯色区域。
 
 - 程序的树形、画笔、花形、松针、睡莲、光点、风的轨迹和托盘图标由本项目的 C# 代码生成。没有移植外部项目的代码或树形数据，没有将 Hanako 影片、馆藏图或其他第三方图像植入程序、预览或试用包。
 - 桌面版使用 Windows 自带的 .NET Framework、WinForms、System.Drawing / GDI+、Win32 和 DWM，未打包第三方运行库。预览含本机字体的光栅化文字，未附字体文件。没有截图、真实侧栏项目名或聊天原文。

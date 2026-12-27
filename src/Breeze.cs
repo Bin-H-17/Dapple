@@ -20,7 +20,8 @@ namespace MarginScenes
         private int[] line;
         private byte[] rightMask, leftMask;
         private int[] a, b;
-        private int epoch = -1;
+        private long epoch = -1;
+        private Sky sun;
         private bool mirror;
         private Garden scene;
         private const uint Pair = 0x00ff00ff;
@@ -71,10 +72,10 @@ namespace MarginScenes
         {
             double hz = garden.Samples;
             double frame = time * hz;
-            int idx = (int)frame;
-            if (scene != garden || left != mirror || idx < epoch || idx > epoch + 1) {
+            long idx = (long)frame;
+            if (scene != garden || !sun.Same(garden.Sun) || left != mirror || idx < epoch || idx > epoch + 1) {
                 SetResolution(garden.Mode == Scene.Mountains || garden.Mode == Scene.Blossom || garden.Mode == Scene.Rain || garden.Mode >= Scene.Glories);
-                scene = garden; mirror = left;
+                scene = garden; sun = garden.Sun; mirror = left;
                 Key(a, idx / hz);
                 Key(b, (idx + 1) / hz);
             } else if (idx != epoch) {

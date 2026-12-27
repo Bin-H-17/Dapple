@@ -8,9 +8,10 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: AssemblyTitle("疏影 · Dapple")]
 [assembly: AssemblyProduct("Dapple")]
-[assembly: AssemblyDescription("独立的页边光影工具，与 OpenAI 无关")]
-[assembly: AssemblyVersion("0.4.0.0")]
-[assembly: AssemblyFileVersion("0.4.0.0")]
+[assembly: AssemblyDescription("独立的阅读光影工具，与 OpenAI 无关")]
+[assembly: AssemblyVersion("0.5.0.0")]
+[assembly: AssemblyFileVersion("0.5.0.0")]
+[assembly: AssemblyInformationalVersion("0.5.0-dev")]
 
 namespace MarginScenes
 {
@@ -53,6 +54,7 @@ namespace MarginScenes
 
     internal sealed class ShadeApp : ApplicationContext
     {
+        private static readonly Func<uint> ReadIdle = Native.Idle;
         private readonly Stopwatch clock = Stopwatch.StartNew();
         private readonly Timer timer = new Timer();
         private readonly Target targets = new Target();
@@ -66,7 +68,9 @@ namespace MarginScenes
         private readonly ToolStripMenuItem[] scenes = new ToolStripMenuItem[Garden.Titles.Length];
         private readonly ToolStripMenuItem[] levels = new ToolStripMenuItem[3], winds = new ToolStripMenuItem[3], placements = new ToolStripMenuItem[4];
         private readonly int[] strengths = {142, 202, 255};
-        private ToolStripMenuItem toggle, soften, frozen, dark, collapsed, roomy;
+        private ToolStripMenuItem toggle, soften, frozen, dark, collapsed, roomy, spread;
+        private ToolStripMenuItem visitorMenu, recurring, invite;
+        private readonly VisitClock visits = new VisitClock(Environment.TickCount);
         private bool english = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "zh";
         private Scene mode;
         private int strength = 1, wind = 1;
@@ -75,7 +79,11 @@ namespace MarginScenes
         private Sides sides = Sides.ByScene;
         private readonly double[] rates = { .64, 1.0, 1.31 };
         private readonly double[] sway = { .63, 1.0, 1.27 };
-        private bool paused, contrast, reduced, closed;
+        private readonly ShadeFade shadeFade = new ShadeFade();
+        private readonly int windSeed = Environment.TickCount;
+        private Sky treeSky;
+        private int sunSlot = -1, windowSlot = -1;
+        private bool paused, fadingOut, contrast, reduced, closed;
         private IntPtr moving, active;
         private double lastMotion, brightness, refreshed = -100, obscuredCheck, phase, lastTick;
         private double inactiveAt;
@@ -135,8 +143,8 @@ namespace MarginScenes
                 int k=j;
                 levels[j] = new ToolStripMenuItem(weights[j], null, delegate { strength = k; SyncMenu(); });
                 winds[j] = new ToolStripMenuItem(motion[j], null, delegate { wind = k; frozen.Checked = false; SyncMenu(); });
-                placements[j] = new ToolStripMenuItem(edges[j], null, delegate { sides = (Sides)k; SyncMenu(); });
-                heights[j] = new ToolStripMenuItem(vertical[j], null, delegate { band = (HeightBand)k; SyncMenu(); });
+                placements[j] = new ToolStripMenuItem(edges[j], null, delegate { spread.Checked = false; sides = (Sides)k; SyncMenu(); });
+                heights[j] = new ToolStripMenuItem(vertical[j], null, delegate { if ((HeightBand)k == HeightBand.Lower) spread.Checked = false; band = (HeightBand)k; SyncMenu(); });
                 shades.DropDownItems.Add(levels[j]);
                 windMenu.DropDownItems.Add(winds[j]);
                 layout.DropDownItems.Add(placements[j]);
@@ -146,6 +154,26 @@ namespace MarginScenes
             dark = Check("深色页面", false);
             collapsed = Check("已收起侧栏", false);
             roomy = Check("加宽正文留白", false);
+            spread = Check("树影入页", true);
+            spread.CheckedChanged += delegate {
+                if (spread.Checked) {
+                    sides = Sides.ByScene; band = HeightBand.ByScene; roomy.Checked = false;
+                }
+                SyncMenu();
+            };
+            roomy.CheckedChanged += delegate { if (roomy.Checked) spread.Checked = false; };
+            visitorMenu = new ToolStripMenuItem("枝头来客");
+            recurring = Check("偶尔来访", true);
+            recurring.CheckedChanged += delegate { if (!recurring.Checked) visits.Cancel(); };
+            invite = new ToolStripMenuItem("请它来一次", null, delegate {
+                visits.Invite();
+                if (paused) Pause();
+            });
+            visitorMenu.DropDownItems.Add(recurring);
+            visitorMenu.DropDownItems.Add(invite);
+            frozen.CheckedChanged += delegate { if (frozen.Checked) visits.Cancel(); };
+            menu.Items.Add(spread);
+            menu.Items.Add(visitorMenu);
             shades.DropDownItems.Add(new ToolStripSeparator());
             shades.DropDownItems.Add(soften);
             shades.DropDownItems.Add(dark);
@@ -174,7 +202,10 @@ namespace MarginScenes
             foreach (ToolStripItem entry in menu.Items)
                 if (entry is ToolStripMenuItem) entry.Padding = new Padding(2,3,9,3);
             SetLanguage();
-            menu.Opening += delegate { right.Hide(); left.Hide(); };
+            menu.Opening += delegate {
+                right.Hide(); left.Hide(); shadeFade.Reset();
+                invite.Enabled = !frozen.Checked && !Native.Reduced() && !Native.Contrast();
+            };
             menu.Closed += delegate { if (!closed) timer.Interval = 60; };
         }
 
@@ -192,6 +223,10 @@ namespace MarginScenes
 
         private void SelectMode(Scene value)
         {
+            if (mode!=value) {
+                shadeFade.Reset();
+                sunSlot = windowSlot = -1;
+            }
             mode = value; SyncMenu(); timer.Interval = 40;
         }
 
@@ -206,6 +241,9 @@ namespace MarginScenes
                 heights[i].Checked = (int)band == i;
                 placements[i].Checked = (int)sides == i;
             }
+            spread.Available = mode == Scene.Leaves;
+            visitorMenu.Available = mode == Scene.Leaves && spread.Checked;
+            if (!visitorMenu.Available) visits.Cancel();
             placements[3].Checked = sides == Sides.ByScene;
             tray.Text = english ? (paused ? "Dapple · Click to show" : "Dapple · " + scenes[(int)mode].Text + " · Right-click for options")
                 : (paused ? "疏影已收起 · 单击展开" : "疏影 · " + scenes[(int)mode].Text + "   单击收起，右键设置");
@@ -215,7 +253,9 @@ namespace MarginScenes
         private void Pause()
         {
             paused = !paused;
-            if (paused) { right.Release(); left.Release(); }
+            fadingOut = paused && mode == Scene.Leaves && !reduced && !frozen.Checked
+                        && active != IntPtr.Zero && (right.Visible || left.Visible);
+            if (paused && !fadingOut) { right.Release(); left.Release(); }
             SyncMenu(); timer.Interval = 45;
         }
 
@@ -228,6 +268,7 @@ namespace MarginScenes
             if (evt == Native.MoveEnd || evt == Native.Foreground) moving = IntPtr.Zero;
             if (evt == Native.Foreground || (h == active && evt != Native.MoveEnd)) {
                 right.Hide(); left.Hide(); clearR = clearL = false; obscuredCheck = 0;
+                shadeFade.Reset();
             }
             if (!paused && timer.Interval > 50) timer.Interval = 40;
         }
@@ -235,6 +276,8 @@ namespace MarginScenes
         private void SleepUntilChange(double now)
         {
             right.Hide(); left.Hide(); brightness = 0; obscuredCheck = 0;
+            shadeFade.Reset();
+            if (fadingOut) { fadingOut=false; right.Release(); left.Release(); }
             if (active != IntPtr.Zero) { inactiveAt = now; active = IntPtr.Zero; }
             if (now - inactiveAt > 90) { right.Release(); left.Release(); }
             timer.Interval = foregroundEvents == IntPtr.Zero ? 200 : 640;
@@ -257,18 +300,27 @@ namespace MarginScenes
             }
         }
 
+        internal static int SunbeamSlot(int previous, bool animate, DateTime now)
+        {
+            return !animate && previous >= 0 ? previous : now.Hour * 6 + now.Minute / 10;
+        }
+
         private void Step(double now)
         {
             IntPtr h = Native.GetForegroundWindow();
             if (moving != IntPtr.Zero && now - lastMotion > 45) moving = IntPtr.Zero;
-            if (paused || menu.Visible || moving != IntPtr.Zero || !targets.Matches(h)) {
+            if ((paused && !fadingOut) || menu.Visible || moving != IntPtr.Zero || !targets.Matches(h)) {
                 SleepUntilChange(now); return;
             }
             if (now - refreshed > 1.8 || active != h) {
                 contrast = Native.Contrast(); reduced = Native.Reduced(); refreshed = now;
             }
             if (contrast) { SleepUntilChange(now); return; }
-            Margins margins = Target.Position(h, collapsed.Checked, roomy.Checked, mode, band);
+            if (fadingOut && (active!=h || reduced || frozen.Checked || mode!=Scene.Leaves)) {
+                SleepUntilChange(now); return;
+            }
+            bool canopy = mode == Scene.Leaves && spread.Checked && targets.IsCodex;
+            Margins margins = Target.Position(h, collapsed.Checked, roomy.Checked, mode, band, canopy);
             Sides placement = Target.Composition(mode,sides);
             margins = Target.Arrange(margins,placement,targets.IsCodex);
             if (!margins.Any) { SleepUntilChange(now); return; }
@@ -283,21 +335,45 @@ namespace MarginScenes
             if (!clearR && !clearL) { SleepUntilChange(now); return; }
             bool animate = !reduced && !frozen.Checked;
             double elapsed = h != active ? .06 : Math.Min(.2,now - lastTick);
-            if (h != active) { brightness = .18; active = h; }
+            if (h != active) { brightness = .18; shadeFade.Reset(); active = h; }
             lastTick = now;
             if (animate) phase += elapsed * rates[wind];
             byte alpha;
-            if (animate) {
-                alpha = Target.Opacity(strengths[strength], soften.Checked, Native.Idle(), brightness, elapsed, out brightness);
+            if (animate && mode == Scene.Leaves) {
+                alpha = shadeFade.Advance(strengths[strength],soften.Checked,ReadIdle,elapsed,fadingOut);
+                if (fadingOut && alpha==0) { SleepUntilChange(now); return; }
+            } else if (animate) {
+                alpha = Target.Opacity(strengths[strength], soften.Checked, ReadIdle, brightness, elapsed, out brightness);
             } else {
-                alpha = (byte)(strengths[strength] * .93); brightness = .93;
+                alpha = (byte)(strengths[strength] * .93); brightness = .93; shadeFade.Reset(.93);
             }
-            DateTime local = DateTime.Now;
-            int slot = mode == Scene.Window ? local.Hour * 6 + local.Minute / 10 : 72;
-            if (clearR) right.Present(margins.Right, mode, slot, false, phase, alpha, h, false, dark.Checked, sway[wind]);
+            // Sunlight follows local clock time even after a long pause. Hold the exact
+            // projection when Still or reduced motion is selected. Never query location.
+            Sky sky=default(Sky);
+            if (mode==Scene.Leaves) {
+                if (animate || sunSlot<0) {
+                    int sample=(int)(DateTime.Now.TimeOfDay.TotalSeconds/15);
+                    if(sample!=sunSlot) {
+                        sunSlot=sample;
+                        treeSky=new Sky(windSeed,sample/240.0);
+                    }
+                }
+                sky=treeSky;
+            }
+            int slot = 72;
+            if (mode == Scene.Window) {
+                windowSlot = SunbeamSlot(windowSlot, animate, DateTime.Now);
+                slot = windowSlot;
+            }
+            bool space = canopy && clearR && Sparrow.Fits(margins.Right.Width,margins.Right.Height);
+            double visit = visits.Advance(elapsed,space && animate,recurring.Checked);
+            if (clearR) right.Present(margins.Right, mode, slot, false, phase, alpha, h, false, dark.Checked, sway[wind], canopy, margins.ReadingEnd, visit, visits.Current, sky);
             bool echo = placement == Sides.Both && !margins.Right.IsEmpty;
-            if (clearL) left.Present(margins.Left, mode, slot, true, phase, echo ? (byte)(alpha * .76) : alpha, h, echo, dark.Checked, sway[wind]);
-            timer.Interval = !animate ? 240 : (mode == Scene.Mountains || mode == Scene.Window || mode == Scene.Grove || mode == Scene.Pond ? 74 : 42);
+            if (clearL) left.Present(margins.Left, mode, slot, true, phase, echo ? (byte)(alpha * .76) : alpha, h, echo, dark.Checked, sway[wind], sky:sky);
+            // Spend the extra frames only on wingbeats, not the minutes between visits.
+            bool flying = visit >= 0 && visits.Current.InFlight(visit);
+            bool quiet = mode==Scene.Leaves && visit<0 && !fadingOut && shadeFade.Value>.86 && sky.Quiet(phase);
+            timer.Interval = !animate ? 240 : flying ? 30 : quiet ? 145 : canopy ? 55 : (mode == Scene.Mountains || mode == Scene.Window || mode == Scene.Grove || mode == Scene.Pond ? 74 : 42);
         }
 
         protected override void ExitThreadCore()

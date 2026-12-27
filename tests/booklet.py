@@ -3,10 +3,16 @@ import os
 import time
 import json
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError("Browser checks require assertions. Run Python without -O or -OO.")
+
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'tests'/'out'
+if OUT.resolve()!=OUT or any(p.is_symlink() or p.resolve()!=p or (p.exists() and p.stat().st_nlink!=1)
+                             for p in [OUT/'book.png', OUT/'book-mobile.png']):
+    raise ValueError('Unexpected linked browser output')
 OUT.mkdir(exist_ok=True)
 pagefile=ROOT/'docs'/'九景.html'
 edge=Path(os.environ.get('ProgramFiles(x86)') or os.environ['ProgramFiles'])/'Microsoft'/'Edge'/'Application'/'msedge.exe'
@@ -75,6 +81,9 @@ with sync_playwright() as pw:
                 web.screenshot(path=str(OUT/'book-mobile.png'),full_page=True)
         web.locator('summary').click()
         assert web.locator('details[open]').count()==1
+        for line in (ROOT/'NOTICE').read_text('utf-8').splitlines():
+            if line.startswith('Required Notice:'):
+                assert line in web.locator('details').inner_text()
         print('external requests',len(remote),'errors',len(errors),errors[:2])
         assert not remote and not errors
     finally:
