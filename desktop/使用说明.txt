@@ -1,5 +1,5 @@
 疏影 · Dapple 0.5.0 · 源码构建版
-Windows x64 · 独立爱好者作品，与 OpenAI 无关
+Windows x64
 
 先按仓库 README 编译。在 desktop 目录双击 Dapple.exe，回到前台的 Codex / ChatGPT 桌面窗口。
 默认打开的是「桐阴」，取意于唐寅《桐阴清梦图》，淡影从窗口上缘覆过开头几行正文。

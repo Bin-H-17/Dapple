@@ -62,6 +62,6 @@ The program estimates the text column from the window geometry. Custom panes, zo
 
 Dapple is source-available under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). You may use, modify and share it for permitted purposes. When sharing copies, including the booklet or film on its own, pass on the [license text](LICENSE) or its official URL and all required notices in [NOTICE](NOTICE). Commercial uses outside these terms require separate permission.
 
-[Art and credits](desktop/ART.md) covers the names, paintings, Hanako’s influence and the tools used. Generative AI assisted with code and editing. The project’s C# renderer draws every scene. This independent project has no affiliation with OpenAI.
+[Art and credits](desktop/ART.md) covers the names, paintings, Hanako’s influence and the tools used. Generative AI assisted with code and editing. The project’s C# renderer draws every scene.
 
 [Add a scene](CONTRIBUTING.md) · [Citation metadata](CITATION.cff) · [Build the optional film and booklet](README.zh-CN.md#制作画册)

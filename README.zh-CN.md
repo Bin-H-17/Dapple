@@ -75,6 +75,6 @@ python -I -B -X utf8 '.\tools\booklet.py'
 
 本项目源码公开，采用 [PolyForm Noncommercial License 1.0.0（官方原文）](https://polyformproject.org/licenses/noncommercial/1.0.0)。可在许可范围内使用、修改和分享。分发本项目或其中的示例（包括单独转发画册或短片）时，请一并提供[许可文本](LICENSE)或官方链接，并传递 [NOTICE](NOTICE) 中规定的声明。收费版、付费插件等未获本许可允许的商业用途，须事先另获权利人授权。
 
-题名、九景的画作、Hanako 带来的启发和开发工具详见[作品与借鉴](desktop/ART.md)。开发和文案编辑使用了生成式 AI 辅助，所有画面由本项目的 C# 程序绘制。疏影是独立项目，与 OpenAI 无关。
+题名、九景的画作、Hanako 带来的启发和开发工具详见[作品与借鉴](desktop/ART.md)。开发和文案编辑使用了生成式 AI 辅助，所有画面由本项目的 C# 程序绘制。
 
 [如何添一景](CONTRIBUTING.md) · [引用项目](CITATION.cff)

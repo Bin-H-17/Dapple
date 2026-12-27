@@ -8,7 +8,7 @@ using Timer = System.Windows.Forms.Timer;
 
 [assembly: AssemblyTitle("疏影 · Dapple")]
 [assembly: AssemblyProduct("Dapple")]
-[assembly: AssemblyDescription("独立的阅读光影工具，与 OpenAI 无关")]
+[assembly: AssemblyDescription("阅读时的九幅光影小景")]
 [assembly: AssemblyVersion("0.5.0.0")]
 [assembly: AssemblyFileVersion("0.5.0.0")]
 [assembly: AssemblyInformationalVersion("0.5.0")]
