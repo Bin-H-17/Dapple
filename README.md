@@ -14,7 +14,7 @@ Partway down a page, a few words near the upper right brighten by a shade as a b
 
 [Download the gallery package](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0-gallery.zip) and unzip it. Open `Dapple.html` to browse the nine scenes in Chinese or play `Dapple.mp4`. You can also download just the [offline booklet](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0.html) or the [108-second silent film](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0.mp4). The booklet includes the film. Only the external reference links need a connection.
 
-The film shows the [corner view of In the Shade](docs/桐阴.png). For the canopy across the page and its occasional sparrow, build the desktop app from [the 0.5.0 source](https://github.com/Bin-H-17/dapple-for-codex/archive/refs/tags/v0.5.0.zip). This release contains no prebuilt executable.
+The film shows the [corner view of In the Shade](docs/桐阴.png). For the canopy across the page and its occasional sparrow, build the desktop app from [the 0.5.0 source](https://github.com/Bin-H-17/dapple-for-codex/archive/refs/tags/v0.5.0.zip).
 
 ## Run on Windows
 
@@ -32,11 +32,11 @@ The script uses the framework’s C# compiler and runs the tests. It requires no
 - **Placement** lets you follow the scene, use one margin or both, and move the scene up or down. Select **Sidebar is closed** only when it is. If the conversation is wide, try **Allow for wider text**.
 - With **In the Shade** selected, the canopy rests nearly still between gusts, stirring as a breeze moves through and settling back again. Shadows follow local time—shortest at noon and stretching farther in the morning and evening—while **Still** freezes both breeze and light angle. The shade eases in when you return to the window and vanishes immediately when you switch to another app.
 - **Intensity** includes a dark background option. **Motion** controls the breeze. **Still** freezes it. Windows high contrast hides the panels. Reduced motion keeps them still.
-- Switch between English and 中文 in the tray menu. Choices last for this session. WorkBuddy and Claude are experimental, opt-in targets. Browser tabs are outside the scope of this version.
+- Switch between English and 中文 in the tray menu. Choices last for this session. Dapple works with desktop apps only. You can opt in to experimental support for WorkBuddy and Claude.
 
 ## A view across the page
 
-In Tang Yin’s painting, a man naps in a folding chair beneath a parasol tree. We left out the man and his chair, leaving the shade open for the page before you.
+In Tang Yin’s painting, a man naps in a folding chair beneath a parasol tree. In Dapple, the page you’re reading takes his place beneath the tree.
 
 | Scene | What to look for |
 | --- | --- |
@@ -50,11 +50,11 @@ In Tang Yin’s painting, a man naps in a folding chair beneath a parasol tree. 
 | Pines in Mist · 松间雾 | Two depths of mist pass through the grove while the roots hold still. |
 | Water Lilies · 睡莲 | The blossoms hold near their place on the water as reflected clouds slide past beneath. |
 
-[Art notes](desktop/ART.md) trace each scene to its source painting and record the details borrowed from it.
+[Art notes](desktop/ART.md#九景的来处) trace each scene to its source painting and record the details borrowed from it.
 
-## What the app can see
+## Privacy and screen sharing
 
-The app checks the foreground process name, window class, visibility, position, display scale, occlusion and accessibility settings. In the Shade and Sunbeam use the local clock. Neither needs your location. With motion and **Dim during input** enabled, the app asks Windows how long it has been since the last input. It does not read chat text, window titles or individual keystrokes. It makes no screenshots, sends no network requests, stores no preferences and makes no changes to the host app. Windows renders the scenes in separate click-through panels.
+The app checks the foreground process name, window class, visibility, position, display scale, occlusion and accessibility settings. In the Shade and Sunbeam use the local clock. Neither needs your location. With motion and **Dim during input** enabled, the app asks Windows how long it has been since the last input. It does not read chat text, window titles or individual keystrokes. It takes no screenshots, sends no network requests, stores no preferences and makes no changes to the host app. Windows renders the scenes in separate click-through panels.
 
 The program estimates the text column from the window geometry. Custom panes, zoom, sidebar widths and future layout changes can move text outside the estimated column. Narrow windows can lose one or both panels. A recording or screen share may capture the decoration. Click the leaf to hide it.
 

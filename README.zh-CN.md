@@ -14,7 +14,7 @@
 
 [下载九景画册包](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0-gallery.zip)，解压后打开 `Dapple.html` 逐景翻看，或播放 `Dapple.mp4`。也可单独下载[离线画册](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0.html)或 [108 秒无声短片](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0.mp4)。画册已内嵌短片，只有点开外部出处链接时才会联网。
 
-画册里的「桐阴」沿用[页角构图](docs/桐阴.png)。若想让叶影落上正文，等一等枝头那只小雀，请从 [0.5.0 源码](https://github.com/Bin-H-17/dapple-for-codex/archive/refs/tags/v0.5.0.zip)构建桌面程序。此版不提供编译好的程序。
+画册里的「桐阴」沿用[页角构图](docs/桐阴.png)。若想让叶影落上正文，等一等枝头那只小雀，请从 [0.5.0 源码](https://github.com/Bin-H-17/dapple-for-codex/archive/refs/tags/v0.5.0.zip)构建桌面程序。
 
 ## 在 Windows 运行
 
@@ -32,7 +32,7 @@
 - 开启「树影入页」后，可右键选择「枝头来客 → 请它来一次」。小雀有时自右向左上方径直掠过，有时在原有的四根枝条里挑一根歇脚，偶尔还会跳往邻枝再待片刻。它的影子和叶影一样淡，飞过时可能经过几行正文。若只想保留树影、关掉随机来访，取消勾选「偶尔来访」即可。画幅不够时它会暂避，留出足够空间便会恢复。勾选「静止」或系统开启减少动画时也会停访。
 - 「留白位置」有独立的左右和高度选项。可分别随景，或固定在上、下、左、右。仅在侧栏确已收起时选「已收起侧栏」。字栏较宽时选「加宽正文留白」。
 - 深色底请在「浓淡」中选择「深色页面」。「静止」可暂停动画。系统高对比度下收起，系统减少动画时静止。
-- 默认只跟随桌面版 Codex 和 ChatGPT。WorkBuddy 与 Claude 是可选的实验适配。浏览器标签不在此版本范围内。
+- 疏影仅支持桌面应用，默认跟随 Codex 和 ChatGPT。可在托盘菜单中试用 WorkBuddy 和 Claude 适配。
 
 ## 九景
 
@@ -50,9 +50,9 @@
 | 松间雾 | 两层雾先后穿过林子，远松隐入雾中，树根始终没动。 |
 | 睡莲 | 花和浮叶几乎停在原处，水里的天光与云影已经移开。 |
 
-每幅小景对应的原作、馆藏链接与具体借鉴的细节，都列在「[九景的来处](desktop/ART.md)」中。
+每幅小景对应的原作、馆藏链接与具体借鉴的细节，都列在[九景的来处](desktop/ART.md#九景的来处)中。
 
-## 隐私与边界
+## 隐私与屏幕共享
 
 程序检查前台进程名、窗口类、位置、大小、可见状态、缩放、局部遮挡和系统辅助功能偏好。「桐阴」和「隙光」按本地时刻调整投影，无需定位。仅在画面有动画且开启「操作时稍淡」时，程序向 Windows 查询距上次输入的时间。程序不读聊天、标题或具体按键，不截屏、不联网、不写配置、不注入宿主、不设置自启动。装饰是独立的鼠标可穿透窗口。
 
@@ -60,16 +60,16 @@
 
 ## 制作画册
 
-在本地工作树运行 `& '.\tools\build.ps1' -VerifyOnly -Reading`，可单独生成 `tests/out/reading.png`。再运行 `& '.\tests\out\Preview.exe' --visitor` 可生成落枝样张 `tests/out/sparrow.png`。样张均使用模拟页面，九景画册保留原来的页角版。
+在本地工作树运行 `& '.\tools\build.ps1' -VerifyOnly -Reading`，可单独生成 `tests/out/reading.png`。再运行 `& '.\tests\out\Preview.exe' --visitor` 可生成落枝样张 `tests/out/sparrow.png`。
 
-以下步骤可选。静态预览使用本机中文字体。生成短片需要 PowerShell 7.4 或更新版本、带 libx264 的 FFmpeg，组装画册使用 Python 3.11 标准库。先确认工具路径对应可信的本机安装。
+静态预览使用本机中文字体。生成短片需要 PowerShell 7.4 或更新版本、带 libx264 的 FFmpeg，组装画册使用 Python 3.11 标准库。先确认工具路径对应可信的本机安装。
 
 ```powershell
 & '.\tools\make-demo.ps1' -Ffmpeg (Get-Command ffmpeg.exe -CommandType Application | Select-Object -First 1).Source
 python -I -B -X utf8 '.\tools\booklet.py'
 ```
 
-制作脚本会重新绘制仓库内的预览图，请在干净副本中运行。画册写入 `docs/九景.html`，短片写入 `docs/Dapple.mp4`。可选的 `tests/booklet.py` 需要已安装的 Playwright for Python 与 Microsoft Edge，在独立离线环境里核对播放和出处。它们都不是运行桌面程序的依赖。
+制作脚本会重新绘制仓库内的预览图，请在干净副本中运行。画册写入 `docs/九景.html`，短片写入 `docs/Dapple.mp4`。可选的 `tests/booklet.py` 需要已安装的 Playwright for Python 与 Microsoft Edge，在独立离线环境里核对播放和出处。
 
 ## 许可与出处
 
