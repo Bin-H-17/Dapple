@@ -48,6 +48,11 @@ with sync_playwright() as pw:
         for i,item in enumerate(chapters):
             web.locator('nav button').nth(i).click()
             assert web.locator('#title').inner_text()==item['title']
+            assert web.locator('#still').get_attribute('alt')==item['title']+'，'+item['verse']
+            assert web.locator('#verse').text_content()==item['verse']
+            assert web.locator('#idea').text_content()==item['words']
+            assert web.locator('#motion').text_content()==item['move']
+            assert web.locator('#work').text_content()==item['origin']
             assert web.locator('#object').get_attribute('href')==item['link']
             height='下方' if item['code'] in {'pond','mountains'} else '上方'
             assert web.locator('#count').inner_text().endswith(height)
@@ -77,8 +82,14 @@ with sync_playwright() as pw:
             layout=web.evaluate('({w:document.documentElement.scrollWidth, h:document.documentElement.scrollHeight})')
             print('width', w, layout)
             assert layout['w']<=w
+            assert web.locator('#verse').is_visible()==(w<=1050)
             if w==390:
                 web.screenshot(path=str(OUT/'book-mobile.png'),full_page=True)
+        for i,item in enumerate(chapters):
+            web.locator('nav button').nth(i).click()
+            verse=web.locator('#verse')
+            assert verse.inner_text()==item['verse']
+            assert verse.evaluate('el=>el.scrollWidth<=el.clientWidth && el.clientHeight<=parseFloat(getComputedStyle(el).lineHeight)+1')
         web.locator('summary').click()
         assert web.locator('details[open]').count()==1
         for line in (ROOT/'NOTICE').read_text('utf-8').splitlines():

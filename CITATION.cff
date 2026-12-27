@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this software if you use it in your work and identify the commit or release you used. For artistic references, see desktop/ART.md."
 title: "Dapple · 疏影"
 type: software
+version: "0.5.0"
 authors:
   - name: "H.Bin"
     website: "https://github.com/Bin-H-17"

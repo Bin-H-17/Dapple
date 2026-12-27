@@ -14,6 +14,7 @@ function display(i) {
   const item=chapters[i];
   $('count').textContent='第'+('一二三四五六七八九'[i])+'景　/　'+(item.pair?'两侧合景':'一角入画')+'　·　'+(item.low?'下方':'上方');
   $('title').textContent=item.title;
+  $('verse').textContent=item.verse;
   $('idea').textContent=item.words;
   $('motion').textContent=item.move;
   $('work').textContent=item.origin;

@@ -135,7 +135,7 @@ internal static class Preview
         Label(g,"投影的大小",923,193,28,text,true);
         Label(g,"上午的阳光从窗外照进来。把一张白纸平放在桌上，在纸和窗之间举起一片叶子，",923,265,24,text);
         Label(g,"慢慢把它移近纸面。留意叶柄和叶尖，它们的影子会先后变得清楚。",923,308,24,text);
-        Label(g,"如果把灯看成一个点，怎样估计影子的宽度？",923,389,24,text,true);
+        Label(g,"如果把一盏灯看成一个点，怎样估计影子的宽度？",923,389,24,text,true);
         Label(g,"设光源到叶片的距离为 a，叶片到纸面的距离为 b。叶片和纸面平行时，可以从两组",923,451,24,text);
         Label(g,"相似三角形读出影子与叶片的宽度之比。",923,494,24,text);
         using(Font f=new Font("Cambria Math",34,FontStyle.Regular,GraphicsUnit.Pixel))
@@ -263,13 +263,13 @@ internal static class Preview
 
 
     private static readonly string[] Notes={
-        "宽叶在前，虚影在后。枝条从右上角斜伸进来。",
-        "看山脚水边的松树，再看两岸之间的空白。",
-        "一根老枝，两三簇花。风过后枝头会少一瓣。",
+        "枝条自右上角斜伸，宽叶在前，虚影在后。",
+        "先看山脚水边的松树，再看两岸之间的留白。",
+        "一根老枝带着两三簇樱花，风过后枝头只少一瓣。",
         "荷叶向一侧倾斜，水珠从叶尖滚落。",
-        "画面里看不到窗框，光线指向窗的位置。",
+        "画面里看不到窗框，顺着光束能认出窗的位置。",
         "两点萤光在草丛边靠近，又各自飞远。",
-        "右边的藤向上攀，左边的花从架子上垂下来。",
+        "右藤顺势向上攀去，左花像从高架垂下。",
         "近处的松针清晰可辨，隔着雾只能看见树干。",
         "浮叶只挪了少许，旁边的倒影已经散开。"
     };
@@ -307,15 +307,15 @@ internal static class Preview
 
     private static readonly double[] Starts={0, .4, 38.5, 22.7, 6, 18, 2, 11, 1};
     private static readonly string[] Captions={
-        "一片荫，刚好够一个人歇一会儿。",
-        "两岸之间，空着的是水。",
-        "枝头空出了一小块春天。",
-        "一滴水，松了手。",
-        "一缕斜光，留住了几粒灰尘。",
-        "有一小段路，它们恰好顺路。",
-        "花架藏在空白里。",
-        "林子没有动，雾换了个地方。",
-        "花停在水面，云在水里走。"
+        "桐荫一片，请君暂歇。",
+        "江分两岸，在乎山水之间。",
+        "花落一瓣，归于一静。",
+        "珠帘落幕，荷塘水声。",
+        "一道隅光，半点浮尘。",
+        "两点相依，同行一段。",
+        "花两相面，朝朝暮暮。",
+        "松间残笔，远山雾缭。",
+        "水光潋滟，莲睡田田。"
     };
     private static readonly string[] References={
         "明 · 唐寅《桐阴清梦图》",
@@ -432,7 +432,6 @@ internal static class Preview
     {
         const int w=1120, h=282;
         Scene[] both={Scene.Glories,Scene.Grove,Scene.Pond,Scene.Mountains};
-        string[] phrases={"一边向上攀，一边垂下来。","同一层雾，藏住几棵远松。","花停在水面，云在水里走。","两岸之间，空着的是水。"};
         using(Bitmap image=new Bitmap(w,h*both.Length,PixelFormat.Format32bppPArgb))
         using(Graphics g=Graphics.FromImage(image)) {
             g.Clear(Paper);
@@ -448,7 +447,7 @@ internal static class Preview
                 using(Font face=new Font("SimSun",32,FontStyle.Regular,GraphicsUnit.Pixel))
                 using(Brush brush=new SolidBrush(Color.FromArgb(52,74,60)))
                     g.DrawString(Garden.Titles[(int)mode],face,brush,374,y+75,StringFormat.GenericTypographic);
-                Label(g,phrases[i],376,y+136,18.5f,Color.FromArgb(65,80,70));
+                Label(g,Captions[(int)mode],376,y+136,18.5f,Color.FromArgb(65,80,70));
                 Label(g,References[(int)mode],376,y+184,14.3f,Color.FromArgb(102,105,93));
                 if(i>0) using(Pen line =new Pen(Color.FromArgb(45,80,93,78)))
                     g.DrawLine(line,53,y,w-53,y);

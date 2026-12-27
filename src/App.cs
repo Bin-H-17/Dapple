@@ -11,7 +11,7 @@ using Timer = System.Windows.Forms.Timer;
 [assembly: AssemblyDescription("独立的阅读光影工具，与 OpenAI 无关")]
 [assembly: AssemblyVersion("0.5.0.0")]
 [assembly: AssemblyFileVersion("0.5.0.0")]
-[assembly: AssemblyInformationalVersion("0.5.0-dev")]
+[assembly: AssemblyInformationalVersion("0.5.0")]
 
 namespace MarginScenes
 {

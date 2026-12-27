@@ -1,22 +1,20 @@
 ![Dapple · 疏影 — Nine quiet scenes for Windows](docs/cover.png)
 
-[简体中文](README.zh-CN.md) · [Gallery and silent film](https://github.com/Bin-H-17/dapple-for-codex/releases/tag/v0.4.0) · [Art and credits](desktop/ART.md) · [Noncommercial license](https://polyformproject.org/licenses/noncommercial/1.0.0)
+[简体中文](README.zh-CN.md) · [Gallery and silent film](https://github.com/Bin-H-17/dapple-for-codex/releases/tag/v0.5.0) · [Art and credits](desktop/ART.md) · [Noncommercial license](https://polyformproject.org/licenses/noncommercial/1.0.0)
 
-A leaf turns edgewise and lets a little daylight through at the end of a line. There’s a sparrow on the twig below it. I couldn’t tell you when it came. I could tell you, to the word, where I was when it left.
+Partway down a page, a few words near the upper right brighten by a shade as a broad leaf turns edgewise in a passing gust, letting the plain paper show through. Among the branches a small sparrow sometimes appears—pausing on a swaying twig for a moment, or gliding straight past through the leaves. When the wind drops, the foliage settles back into place and the page carries on unchanged.
 
-In our first drawing the sparrow brought its own branch. No tree is quite that obliging. We rubbed it out. There were good perches there all along.
-
-**Dapple brings nine quiet scenes to the Codex and ChatGPT desktop apps on Windows.** In the Shade, the default scene, casts a faint shadow over the first few lines of text. The other eight stay in the margins. You can type, select text and follow links through the shade.
+**Dapple brings nine quiet scenes to the Codex and ChatGPT desktop apps on Windows.** The default scene, *In the Shade*, casts a faint canopy across the top few lines of text, while the other eight stay in the margins. Typing, selecting text, and following links work as usual through the shade.
 
 ![A sparrow on a branch in the upper right of a simulated reading page](docs/sparrow.png)
 
-*The reading sample uses invented text. [Full size](docs/sparrow.png) · [Four paired scenes](docs/placement.png) · [Light gallery](docs/preview.png) · [Dark gallery](docs/night.png)*
+*The reading sample uses invented text. [Full size](docs/sparrow.png) · [Four paired scenes](docs/placement.png) · [Four inscriptions](docs/合景.png) · [Light gallery](docs/preview.png) · [Dark gallery](docs/night.png)*
 
 ## Watch the nine scenes
 
-The [offline gallery](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.4.0/Dapple-0.4.0-gallery.zip) includes a 108-second silent film. Unzip it and open `Dapple.mp4`, or open `Dapple.html` in a browser to choose a chapter in the Chinese booklet. Only the external reference links need a connection.
+[Download the gallery package](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0-gallery.zip) and unzip it. Open `Dapple.html` to browse the nine scenes in Chinese or play `Dapple.mp4`. You can also download just the [offline booklet](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0.html) or the [108-second silent film](https://github.com/Bin-H-17/dapple-for-codex/releases/download/v0.5.0/Dapple-0.5.0.mp4). The booklet includes the film. Only the external reference links need a connection.
 
-The gallery shows the [corner view from 0.4.0](docs/桐阴.png). For the wider shade and its occasional visitor, build the current main branch. No prebuilt executable is distributed.
+The film shows the [corner view of In the Shade](docs/桐阴.png). For the canopy across the page and its occasional sparrow, build the desktop app from [the 0.5.0 source](https://github.com/Bin-H-17/dapple-for-codex/archive/refs/tags/v0.5.0.zip). This release contains no prebuilt executable.
 
 ## Run on Windows
 
@@ -30,29 +28,29 @@ The script uses the framework’s C# compiler and runs the tests. It requires no
 
 - **Click the leaf** in the notification area to hide or show the scene. Right-click to change it or quit. Running the same executable again also quits.
 - Right-click the leaf and uncheck **Shade across text** to restore the corner view. This option appears only in **In the Shade** and applies to Codex and ChatGPT. Choosing a specific side, **Lower margins** or **Allow for wider text** turns it off. Checking it again restores automatic placement.
-- With **Shade across text** on, choose **A Brief Visit → Invite once** to invite a sparrow. It may pass overhead or pause on one of four swaying branches before flying on to the upper left. Occasionally it hops to a nearby twig and rests again. Its faint shadow can cross a line of text. Uncheck **Occasional visits** to keep only the leaves between invitations. Visits pause in small windows and respect **Still** and Windows reduced motion.
+- With **Shade across text** enabled, choose **A Brief Visit → Invite once** to call a sparrow. It may glide straight across toward the upper left, or pause on one of four swaying branches, occasionally hopping to a nearby twig to rest again. Its shadow stays as faint as the leaves as it crosses a line or two of text. Uncheck **Occasional visits** to keep only foliage between manual invitations. Visits pause when there is too little room and respect both **Still** and Windows reduced motion.
 - **Placement** lets you follow the scene, use one margin or both, and move the scene up or down. Select **Sidebar is closed** only when it is. If the conversation is wide, try **Allow for wider text**.
-- With **In the Shade** selected, the leaves barely stir between gusts. The shadow is shortest at local noon and stretches farther in the morning and evening. **Still** freezes both the breeze and the angle of the light. The shade eases in when you return and the panels disappear immediately when you switch to another app.
+- With **In the Shade** selected, the canopy rests nearly still between gusts, stirring as a breeze moves through and settling back again. Shadows follow local time—shortest at noon and stretching farther in the morning and evening—while **Still** freezes both breeze and light angle. The shade eases in when you return to the window and vanishes immediately when you switch to another app.
 - **Intensity** includes a dark background option. **Motion** controls the breeze. **Still** freezes it. Windows high contrast hides the panels. Reduced motion keeps them still.
 - Switch between English and 中文 in the tray menu. Choices last for this session. WorkBuddy and Claude are experimental, opt-in targets. Browser tabs are outside the scope of this version.
 
 ## A view across the page
 
-In a painting by Tang Yin, a man naps in a folding chair under a tree. We left out the man and his chair. There was just room in the shade for a page.
+In Tang Yin’s painting, a man naps in a folding chair beneath a parasol tree. We left out the man and his chair, leaving the shade open for the page before you.
 
 | Scene | What to look for |
 | --- | --- |
-| In the Shade · 桐阴 | A sparrow may linger on a branch or fly straight past. |
-| Distant Hills · 空山 | Two birds leave one bank. A moment later, they reach the other. |
-| Cherry Blossom · 花信 | A single petal comes loose. |
-| Rain on Lotus · 荷听雨 | A drop reaches the tip and sends out ripples. |
-| Sunbeam · 隙光 | Dust catches the light. Its angle changes with local time. |
-| Fireflies · 流萤 | Two lights travel together briefly at dusk. |
-| Morning Glories · 朝颜 | One vine climbs and the other hangs from an unseen trellis. |
-| Pines in Mist · 松间雾 | Two depths of mist pass through the same grove. |
-| Water Lilies · 睡莲 | A cloud slips past a lily without moving it. |
+| In the Shade · 桐阴 | Leaves turn in a passing breeze. A sparrow may pause on an existing branch or glide straight past. |
+| Distant Hills · 空山 | Two birds leave the near bank and, a moment later, reappear along the far shore. |
+| Cherry Blossom · 花信 | A single petal comes loose, leaving the branch still long after. |
+| Rain on Lotus · 荷听雨 | A drop gathers along the leaf, slips off the tip, and opens three fine ripples. |
+| Sunbeam · 隙光 | Dust motes drift into a slant of light whose angle and warmth follow local time. |
+| Fireflies · 流萤 | Two warm lights meet beside the dark grass, travel briefly side by side, and part. |
+| Morning Glories · 朝颜 | One vine climbs the right edge while another hangs down the left from an unseen trellis. |
+| Pines in Mist · 松间雾 | Two depths of mist pass through the grove while the roots hold still. |
+| Water Lilies · 睡莲 | The blossoms hold near their place on the water as reflected clouds slide past beneath. |
 
-[Art notes](desktop/ART.md) trace each scene to a painting and explain what we borrowed from it.
+[Art notes](desktop/ART.md) trace each scene to its source painting and record the details borrowed from it.
 
 ## What the app can see
 
@@ -64,6 +62,6 @@ The program estimates the text column from the window geometry. Custom panes, zo
 
 Dapple is source-available under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). You may use, modify and share it for permitted purposes. When sharing copies, including the booklet or film on its own, pass on the [license text](LICENSE) or its official URL and all required notices in [NOTICE](NOTICE). Commercial uses outside these terms require separate permission.
 
-[Art and credits](desktop/ART.md) covers the names, paintings, Hanako’s influence and the tools used. All scenes are drawn in C#. This independent project has no affiliation with OpenAI.
+[Art and credits](desktop/ART.md) covers the names, paintings, Hanako’s influence and the tools used. Generative AI assisted with code and editing. The project’s C# renderer draws every scene. This independent project has no affiliation with OpenAI.
 
 [Add a scene](CONTRIBUTING.md) · [Citation metadata](CITATION.cff) · [Build the optional film and booklet](README.zh-CN.md#制作画册)

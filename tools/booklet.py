@@ -54,10 +54,13 @@ def main():
     film = local(DOCS / 'Dapple.mp4').read_bytes()
     require(film[4:8] == b'ftyp' and len(film) < 20_000_000, 'Invalid video')
     html = local(TOOLS / 'album.html.in').read_text('utf-8').strip()
-    notices = [escape(line) for line in local(PROJECT / 'NOTICE').read_text('utf-8').splitlines()
+    notices = [line for line in local(PROJECT / 'NOTICE').read_text('utf-8').splitlines()
                if line.startswith('Required Notice:')]
-    require(notices, 'Missing required notices')
-    html = html.replace('@@NOTICES@@', '<br>'.join(notices))
+    license_url = 'https://polyformproject.org/licenses/noncommercial/1.0.0'
+    require(len(notices) >= 3 and license_url in html, 'Missing distribution terms')
+    require(all(line.encode('utf-8') in film for line in notices + [license_url]),
+            'Missing film credits. Rebuild the film with tools/make-demo.ps1.')
+    html = html.replace('@@NOTICES@@', '<br>'.join(map(escape, notices)))
     html = html.replace('@@HASH@@', digest).replace('@@MOVIE@@', encoded(film))
     page = html + '\n<script>' + js + '</script>\n</body>\n</html>\n'
     require('@@' not in page and page.count('<script>') == 1, 'Invalid gallery template')
